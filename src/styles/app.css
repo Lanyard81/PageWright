@@ -302,7 +302,7 @@ select {
   position: absolute;
   left: 0;
   right: 0;
-  border-top: 2px dashed var(--ed-danger);
+  border-top: 2px dashed var(--ed-fold);
   pointer-events: none;
 }
 .frame__fold span {
@@ -310,7 +310,7 @@ select {
   right: 0;
   top: 0;
   padding: 1px 6px;
-  background: var(--ed-danger);
+  background: var(--ed-fold);
   color: var(--ed-on-accent);
   font-size: 12px;
   transform: scale(var(--inv-zoom, 1));
@@ -938,6 +938,7 @@ textarea {
   padding: 0 6px;
   border-radius: 8px;
   background: var(--ed-paper-soft);
+  color: var(--ed-paper-ink-2);
   font-size: 12px;
 }
 .image-field__actions {
@@ -2667,4 +2668,35 @@ summary.prop-section__title,
   color: var(--ed-text-muted);
   font-size: 12px;
   line-height: 1.2;
+}
+
+.prop-actions--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.prop-actions--grid .btn,
+.btn--block {
+  min-width: 0;
+  justify-content: center;
+  white-space: normal;
+}
+.btn--block {
+  width: 100%;
+}
+.properties__body select,
+.properties__body input[type='text'] {
+  max-width: 100%;
+}
+
+/* Nothing in Properties runs past the panel: action rows wrap, segmented groups share the width. */
+.properties .prop-actions {
+  flex-wrap: wrap;
+}
+.properties .segmented--block {
+  flex-wrap: wrap;
+}
+.properties .segmented--block button {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 var(--ed-space-2);
 }

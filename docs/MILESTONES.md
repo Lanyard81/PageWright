@@ -400,3 +400,12 @@ Brief: `docs/SHAREPOINT-PROMPT.md`. Reference: `docs/SHAREPOINT-OOB.md`. The bri
 - Simple: stacked components get an even 16px, buttons set to centre or right now really do, steps have more room, and the landing page's closing button sits under its heading.
 - Properties (all kits): a setting's help text sits under its own control (not above a different one); groups where nothing can be changed show one muted line instead of disabled controls; Simple's per-page accent swatches appear only after opting in; groups of up to five swatches (backgrounds) show their names under them.
 - Not done: pinning sticky parts (quick exit, back to top, cookie banner) to the screen in the kitchen-sink template; the NSW main navigation sub-menus; waratah logo (licence). Template thumbnails still show a shimmer while they are made.
+
+## Re-review milestones (November 2026)
+
+### N1: Panel fit and contrast (done)
+
+- NEW-02: Space above is a labelled select; Duplicate and Copy HTML share an even two-column row; Delete has its own full-width row named for what it deletes ("Delete callout"); action rows and segmented groups in Properties wrap instead of running past the panel. A Playwright check finds any element past the panel edge in all three kits, component and page selected, at 1024, 1280 and 1440.
+- NEW-03: the image drop hint uses paper ink on its paper chip (4.5:1 or better in all four looks).
+- NEW-04: the fold line and label use a new dark-red token (`--ed-fold`, white text 6:1).
+- Test gap closed: axe now runs on the Licence renewal sample with the hero selected and on Properties scrolled to Images, in all four looks (`axescreens.spec.ts`).

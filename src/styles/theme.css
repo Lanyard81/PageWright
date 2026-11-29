@@ -55,6 +55,8 @@
 
   /* Fixed colours that stay the same in every theme and look. Everything outside the token files uses these. */
   --ed-on-accent: #fff;
+  /* The fold line and its label: a dark red that white text reads on (6:1) in every look. */
+  --ed-fold: #a8211a;
   --ed-paper: #fff;
   --ed-paper-soft: rgb(255 254 251 / 0.9);
   --ed-paper-ink: #111827;

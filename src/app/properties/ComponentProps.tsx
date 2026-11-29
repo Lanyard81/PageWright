@@ -13,7 +13,7 @@ import { ImageField } from './ImageField';
 import { NodeSettings } from './NodeSettings';
 import { IconPicker, type IconValue } from './IconPicker';
 import { SlotIconPicker } from './SlotIconPicker';
-import { CommitInput, Field, Section, Segmented, Toggle, titleCase } from './controls';
+import { CommitInput, Field, Section, Toggle, titleCase } from './controls';
 import { Icon } from '../Icon';
 
 /** A stable empty list: a selector must not return a fresh array each time, or React loops forever. */
@@ -254,17 +254,24 @@ function SpaceAbove({ nodeId, frameId }: { nodeId: string; frameId: string }) {
       title="Space above"
       hint="Automatic gives section headings room above them. Choose a size to set it yourself."
     >
-      <Segmented
-        label="Space above"
-        value={current}
-        options={[
-          { id: 'auto', label: 'Auto' },
-          ...spacing.options.map((o) => ({ id: o.id, label: o.label })),
-        ]}
-        onChange={(v) =>
-          useStore.getState().setNodeProps(nodeId, { spaceAbove: v === 'auto' ? undefined : v })
-        }
-      />
+      <Field label="Space above" htmlFor={`space-${nodeId}`}>
+        <select
+          id={`space-${nodeId}`}
+          value={current}
+          onChange={(e) =>
+            useStore.getState().setNodeProps(nodeId, {
+              spaceAbove: e.target.value === 'auto' ? undefined : e.target.value,
+            })
+          }
+        >
+          <option value="auto">Automatic</option>
+          {spacing.options.map((o) => (
+            <option key={o.id} value={o.id}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+      </Field>
     </Section>
   );
 }
@@ -389,7 +396,7 @@ export function ComponentProps({ nodeId, frameId }: { nodeId: string; frameId: s
           Save as component…
         </button>
       </div>
-      <div className="prop-actions">
+      <div className="prop-actions prop-actions--grid">
         <button
           className="btn"
           onClick={() => st().duplicateNode(nodeId)}
@@ -404,12 +411,14 @@ export function ComponentProps({ nodeId, frameId }: { nodeId: string; frameId: s
         >
           Copy HTML
         </button>
+      </div>
+      <div className="prop-actions">
         <button
-          className="btn btn--danger"
+          className="btn btn--danger btn--block"
           onClick={() => st().deleteNode(nodeId)}
           title="Delete (Delete key). Undo brings it back."
         >
-          Delete
+          Delete {comp.name.toLowerCase()}
         </button>
       </div>
     </>
