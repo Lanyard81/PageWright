@@ -2,7 +2,8 @@ import { useMemo, useRef, useState } from 'react';
 import { getKit } from '../kits';
 import { nodeLabel } from '../layout/labels';
 import { renderFrameHtml } from '../layout/render';
-import { checkContrast, checkImages, checkStructure, type A11yIssue } from '../lib/a11y';
+import { WCAG, checkContrast, checkImages, checkStructure, type A11yIssue } from '../lib/a11y';
+import { CommitInput, Field } from './properties/controls';
 import { useStore } from '../store/store';
 import { Modal } from './Modal';
 
@@ -98,6 +99,21 @@ function Inner({ frameId }: { frameId: string }) {
               {issues.map((issue, i) => (
                 <li key={i} data-severity={issue.severity}>
                   <p className="responsive__issue">{issue.message}</p>
+                  <p className="prop-hint">{WCAG[issue.rule]}</p>
+                  {issue.rule === 'image-alt' && issue.nodeId && issue.imageKey && (
+                    <Field label="Describe the picture">
+                      <CommitInput
+                        label="Picture description"
+                        value=""
+                        placeholder="What the picture shows"
+                        onCommit={(v) => {
+                          if (v.trim()) {
+                            st().setImageAlt(issue.nodeId!, issue.imageKey!, v.trim());
+                          }
+                        }}
+                      />
+                    </Field>
+                  )}
                   {issue.nodeId && doc.nodes[issue.nodeId] && (
                     <button
                       className="btn"

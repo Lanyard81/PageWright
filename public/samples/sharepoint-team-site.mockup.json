@@ -1,0 +1,306 @@
+{
+ "app": "pagewright",
+ "fileVersion": 1,
+ "savedAt": "2026-10-20T00:00:00.000Z",
+ "doc": {
+  "version": 7,
+  "id": "doc_sample_sharepoint-team-site",
+  "name": "SharePoint team site",
+  "defaultKitId": "sharepoint",
+  "kitVersions": {
+   "sharepoint": "1"
+  },
+  "kitSettings": {},
+  "view": {
+   "x": 80,
+   "y": 80,
+   "zoom": 0.3
+  },
+  "frames": [
+   {
+    "id": "f_sharepoint-team-site_1",
+    "name": "Communication site: Topic",
+    "kitId": "sharepoint",
+    "device": "desktop",
+    "width": 1440,
+    "x": 0,
+    "y": 0,
+    "root": [
+     "n_sharepoint-team-site_3",
+     "n_sharepoint-team-site_8",
+     "n_sharepoint-team-site_11",
+     "n_sharepoint-team-site_16"
+    ],
+    "settings": {
+     "siteType": "communication",
+     "headerLayout": "standard",
+     "showTitleArea": false,
+     "siteTitle": "Wellbeing hub"
+    }
+   },
+   {
+    "id": "f_sharepoint-team-site_2",
+    "name": "Team site: Home page",
+    "kitId": "sharepoint",
+    "device": "desktop",
+    "width": 1440,
+    "x": 1520,
+    "y": 0,
+    "root": [
+     "n_sharepoint-team-site_19",
+     "n_sharepoint-team-site_26"
+    ],
+    "settings": {
+     "siteType": "team",
+     "headerLayout": "compact",
+     "showTitleArea": false,
+     "siteTitle": "Project team"
+    }
+   }
+  ],
+  "nodes": {
+   "n_sharepoint-team-site_1": {
+    "id": "n_sharepoint-team-site_1",
+    "type": "component",
+    "componentId": "sp-hero",
+    "variant": "tiles",
+    "props": {}
+   },
+   "n_sharepoint-team-site_2": {
+    "id": "n_sharepoint-team-site_2",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_1"
+    ]
+   },
+   "n_sharepoint-team-site_3": {
+    "id": "n_sharepoint-team-site_3",
+    "type": "section",
+    "props": {
+     "layout": "full-width"
+    },
+    "children": [
+     "n_sharepoint-team-site_2"
+    ]
+   },
+   "n_sharepoint-team-site_4": {
+    "id": "n_sharepoint-team-site_4",
+    "type": "component",
+    "componentId": "sp-news",
+    "variant": "list",
+    "props": {
+     "hiddenParts": [
+      "story4"
+     ]
+    },
+    "text": {
+     "title": "Latest news"
+    }
+   },
+   "n_sharepoint-team-site_5": {
+    "id": "n_sharepoint-team-site_5",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_4"
+    ]
+   },
+   "n_sharepoint-team-site_6": {
+    "id": "n_sharepoint-team-site_6",
+    "type": "component",
+    "componentId": "sp-events",
+    "variant": "compact",
+    "props": {},
+    "text": {
+     "title": "Events"
+    }
+   },
+   "n_sharepoint-team-site_7": {
+    "id": "n_sharepoint-team-site_7",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_6"
+    ]
+   },
+   "n_sharepoint-team-site_8": {
+    "id": "n_sharepoint-team-site_8",
+    "type": "section",
+    "props": {
+     "layout": "two-columns"
+    },
+    "children": [
+     "n_sharepoint-team-site_5",
+     "n_sharepoint-team-site_7"
+    ]
+   },
+   "n_sharepoint-team-site_9": {
+    "id": "n_sharepoint-team-site_9",
+    "type": "component",
+    "componentId": "sp-quick-links",
+    "variant": "compact",
+    "props": {},
+    "text": {
+     "title": "Get started"
+    }
+   },
+   "n_sharepoint-team-site_10": {
+    "id": "n_sharepoint-team-site_10",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_9"
+    ]
+   },
+   "n_sharepoint-team-site_11": {
+    "id": "n_sharepoint-team-site_11",
+    "type": "section",
+    "props": {
+     "layout": "one-column",
+     "background": "soft"
+    },
+    "children": [
+     "n_sharepoint-team-site_10"
+    ]
+   },
+   "n_sharepoint-team-site_12": {
+    "id": "n_sharepoint-team-site_12",
+    "type": "component",
+    "componentId": "sp-highlighted-content",
+    "variant": "cards",
+    "props": {},
+    "text": {
+     "title": "Guides and policies"
+    }
+   },
+   "n_sharepoint-team-site_13": {
+    "id": "n_sharepoint-team-site_13",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_12"
+    ]
+   },
+   "n_sharepoint-team-site_14": {
+    "id": "n_sharepoint-team-site_14",
+    "type": "component",
+    "componentId": "sp-people",
+    "variant": "descriptive",
+    "props": {},
+    "text": {
+     "title": "Your contacts"
+    }
+   },
+   "n_sharepoint-team-site_15": {
+    "id": "n_sharepoint-team-site_15",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_14"
+    ]
+   },
+   "n_sharepoint-team-site_16": {
+    "id": "n_sharepoint-team-site_16",
+    "type": "section",
+    "props": {
+     "layout": "one-third-right"
+    },
+    "children": [
+     "n_sharepoint-team-site_13",
+     "n_sharepoint-team-site_15"
+    ]
+   },
+   "n_sharepoint-team-site_17": {
+    "id": "n_sharepoint-team-site_17",
+    "type": "component",
+    "componentId": "sp-news",
+    "variant": "side-by-side",
+    "props": {
+     "hiddenParts": [
+      "story3",
+      "story4"
+     ]
+    },
+    "text": {
+     "title": "News"
+    }
+   },
+   "n_sharepoint-team-site_18": {
+    "id": "n_sharepoint-team-site_18",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_17"
+    ]
+   },
+   "n_sharepoint-team-site_19": {
+    "id": "n_sharepoint-team-site_19",
+    "type": "section",
+    "props": {
+     "layout": "one-column"
+    },
+    "children": [
+     "n_sharepoint-team-site_18"
+    ]
+   },
+   "n_sharepoint-team-site_20": {
+    "id": "n_sharepoint-team-site_20",
+    "type": "component",
+    "componentId": "sp-quick-links",
+    "variant": "list",
+    "props": {
+     "hiddenParts": [
+      "item5",
+      "item6"
+     ]
+    },
+    "text": {
+     "title": "Quick links"
+    }
+   },
+   "n_sharepoint-team-site_21": {
+    "id": "n_sharepoint-team-site_21",
+    "type": "component",
+    "componentId": "sp-recent-documents",
+    "props": {}
+   },
+   "n_sharepoint-team-site_22": {
+    "id": "n_sharepoint-team-site_22",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_20",
+     "n_sharepoint-team-site_21"
+    ]
+   },
+   "n_sharepoint-team-site_23": {
+    "id": "n_sharepoint-team-site_23",
+    "type": "component",
+    "componentId": "sp-group-calendar",
+    "variant": "month",
+    "props": {}
+   },
+   "n_sharepoint-team-site_24": {
+    "id": "n_sharepoint-team-site_24",
+    "type": "component",
+    "componentId": "sp-site-activity",
+    "props": {}
+   },
+   "n_sharepoint-team-site_25": {
+    "id": "n_sharepoint-team-site_25",
+    "type": "column",
+    "children": [
+     "n_sharepoint-team-site_23",
+     "n_sharepoint-team-site_24"
+    ]
+   },
+   "n_sharepoint-team-site_26": {
+    "id": "n_sharepoint-team-site_26",
+    "type": "section",
+    "props": {
+     "layout": "two-columns"
+    },
+    "children": [
+     "n_sharepoint-team-site_22",
+     "n_sharepoint-team-site_25"
+    ]
+   }
+  },
+  "images": {}
+ },
+ "templates": [],
+ "components": []
+}

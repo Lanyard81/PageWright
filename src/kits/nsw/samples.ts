@@ -130,7 +130,7 @@ export const SAMPLES: SampleDef[] = [
   {
     id: 'mobile-service',
     name: 'Mobile service',
-    description: 'Three phone screens: a home screen, a service page and a contact form.',
+    description: 'Three phone pages: a home page, a service page and a contact form.',
     frames: [
       {
         name: 'Home',

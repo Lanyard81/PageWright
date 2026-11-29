@@ -88,7 +88,7 @@ export const VIEWER_JS = `
     if (!list.length) {
       var p = document.createElement('p');
       p.className = 'v-none';
-      p.textContent = 'No comments on this frame.';
+      p.textContent = 'No comments on this page.';
       notes.appendChild(p);
     }
     list.forEach(function (c) {
@@ -104,7 +104,7 @@ export const VIEWER_JS = `
 
   function show() {
     var f = byId[current];
-    if (!f) { stage.textContent = 'This mockup has no frames.'; return; }
+    if (!f) { stage.textContent = 'This mockup has no pages.'; return; }
     renderTabs();
     backBtn.disabled = history.length === 0;
     stage.innerHTML = '';

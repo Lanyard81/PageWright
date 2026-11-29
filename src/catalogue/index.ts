@@ -60,41 +60,97 @@ const SYNONYMS: Record<string, string[]> = {
   tile: ['card'],
 };
 
+const tokens = (text: string) =>
+  text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+
 /** The ways a typed word can match: itself, a simple stem ("expandable" → "expand"), and any synonyms. */
 function alternatives(term: string): string[] {
-  const out = [term, ...(SYNONYMS[term] ?? [])];
+  const out = [term];
   const stem = term.replace(/(able|ible|ing|ed|es|s)$/, '');
-  if (stem.length >= 4 && stem !== term) out.push(stem);
+  if (stem.length >= 3 && stem !== term) out.push(stem);
   return out;
 }
 
-/** Instant filter over names, keywords, categories and variant labels. Empty query lists everything. */
+const stem = (w: string) => {
+  const t = w.replace(/(able|ible|ing|ed|es|s)$/, '');
+  return t.length >= 3 ? t : w;
+};
+
+/** Points for a word: a whole-word or start-of-word match counts, a match in the middle of a word does not. */
+function wordScore(words: string[], term: string, exact: number, prefix: number): number {
+  const alts = alternatives(term).map(stem);
+  if (words.some((w) => w === term || alts.includes(stem(w)))) return exact;
+  return words.some((w) => w.startsWith(term)) ? prefix : 0;
+}
+
+/**
+ * How well a component answers a query, or 0 if it doesn't. A name match beats a keyword match, which
+ * beats a plain-word synonym, which beats the category and variant names, so "heading" lists Heading
+ * before Masthead (whose description merely mentions headings).
+ */
+function scoreComponent(
+  component: CatalogueComponent,
+  terms: string[],
+  variantText: string,
+): number {
+  const name = tokens(component.name);
+  const id = tokens(component.id);
+  const keywords = component.keywords.flatMap(tokens);
+  const rest = [...tokens(component.category), ...tokens(variantText)];
+  let total = 0;
+  for (const term of terms) {
+    let best = Math.max(
+      wordScore(name, term, 100, 80),
+      wordScore(id, term, 90, 70),
+      wordScore(keywords, term, 60, 45),
+    );
+    if (
+      !best &&
+      (SYNONYMS[term] ?? []).some(
+        (syn) => name.includes(syn) || id.includes(syn) || keywords.includes(syn),
+      )
+    )
+      best = 40;
+    if (!best) best = wordScore(rest, term, 20, 12);
+    if (!best) return 0;
+    total += best;
+  }
+  // Of equal matches the shorter name is the plainer thing (Button before Close button).
+  return total - name.length * 0.5;
+}
+
+/** Instant filter over names, keywords, categories and variant labels, best matches first. Empty query lists everything. */
 export function searchCatalogue(
   query: string,
   category: Category | 'All' = 'All',
   kitId: KitId = DEFAULT_KIT_ID,
 ): SearchResult[] {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const results: SearchResult[] = [];
-  for (const component of getCatalogue(kitId).components) {
-    if (category !== 'All' && component.category !== category) continue;
+  const terms = tokens(query);
+  const scored: { result: SearchResult; score: number; order: number }[] = [];
+  getCatalogue(kitId).components.forEach((component, order) => {
+    if (category !== 'All' && component.category !== category) return;
     if (terms.length === 0) {
-      results.push({ component, variants: component.variants });
-      continue;
+      scored.push({ result: { component, variants: component.variants }, score: 0, order });
+      return;
     }
-    const head = [component.name, component.id, component.category, ...component.keywords]
-      .join(' ')
-      .toLowerCase();
-    const matches = (hay: string) =>
-      terms.every((t) => alternatives(t).some((a) => hay.includes(a)));
-    if (matches(head)) {
-      results.push({ component, variants: component.variants });
-      continue;
+    const whole = scoreComponent(component, terms, '');
+    if (whole > 0) {
+      scored.push({ result: { component, variants: component.variants }, score: whole, order });
+      return;
     }
-    const matching = component.variants.filter((v) => {
-      return matches(`${head} ${v.label}`.toLowerCase());
-    });
-    if (matching.length > 0) results.push({ component, variants: matching });
-  }
-  return results;
+    // Not matched by the component itself: look for variants (e.g. "danger" finds Button: Danger).
+    const matching = component.variants.filter(
+      (v) => scoreComponent(component, terms, v.label) > 0,
+    );
+    if (matching.length > 0)
+      scored.push({
+        result: { component, variants: matching },
+        score: scoreComponent(component, terms, matching[0]!.label),
+        order,
+      });
+  });
+  return scored.sort((a, b) => b.score - a.score || a.order - b.order).map((x) => x.result);
 }

@@ -66,3 +66,26 @@ describe('catalogue', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
+
+describe('search ranking', () => {
+  const ids = (q: string) => searchCatalogue(q).map((r) => r.component.id);
+  it('puts the thing named by the word first', () => {
+    expect(ids('heading')[0]).toBe('heading');
+    expect(ids('button')[0]).toBe('button');
+    expect(ids('card')[0]).toBe('card');
+    expect(ids('menu')[0]).toBe('main-nav');
+  });
+  it('does not match in the middle of a word', () => {
+    expect(ids('table')).not.toContain('tags');
+    expect(ids('tabs')).not.toContain('table');
+  });
+});
+
+describe('template search', () => {
+  it('finds templates by plain words across kits', async () => {
+    const { searchTemplates } = await import('../src/templates');
+    expect(searchTemplates('login').map((t) => t.name)).toContain('Sign in');
+    expect(searchTemplates('map').length).toBeGreaterThan(1);
+    expect(searchTemplates('zzzz')).toEqual([]);
+  });
+});

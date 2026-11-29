@@ -71,3 +71,31 @@ describe('contrast', () => {
     expect(requiredContrast(19, false)).toBe(4.5);
   });
 });
+
+describe('checks the October review found missing', () => {
+  const root = (html: string) => {
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    return d;
+  };
+  it('flags a form field whose label is empty', async () => {
+    const { checkStructure } = await import('../src/lib/a11y');
+    const issues = checkStructure(root('<label for="a"> </label><input id="a" type="text">'));
+    expect(issues.map((i) => i.message)).toContain(
+      'A form field’s label is empty, so it is announced with no name.',
+    );
+  });
+  it('flags a picture with no alt attribute, but not one with empty alt', async () => {
+    const { checkStructure } = await import('../src/lib/a11y');
+    expect(checkStructure(root('<img src="x.png">')).some((i) => i.rule === 'image-alt')).toBe(
+      true,
+    );
+    expect(
+      checkStructure(root('<img src="x.png" alt="">')).some((i) => i.rule === 'image-alt'),
+    ).toBe(false);
+  });
+  it('gives each rule a WCAG reference', async () => {
+    const { WCAG } = await import('../src/lib/a11y');
+    expect(Object.values(WCAG).every((w) => /^WCAG \d/.test(w))).toBe(true);
+  });
+});

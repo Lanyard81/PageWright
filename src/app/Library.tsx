@@ -17,6 +17,8 @@ import { useLibraryKit } from './useLibraryKit';
 import { kitMismatchMessage } from '../layout/kitGuard';
 import { nodeLabel } from '../layout/labels';
 import { describeInsertion } from '../layout/ops';
+import { searchTemplates } from '../templates';
+import { templateAsNewFrame } from '../templates/use';
 
 type Filter = Category | 'All';
 
@@ -42,6 +44,11 @@ export function Library() {
   const results = useMemo(
     () => searchCatalogue(query, activeFilter, kit.id),
     [query, activeFilter, kit.id],
+  );
+  // Few or no components match: a page might be what they were after ("login" → Sign in).
+  const templateHits = useMemo(
+    () => (query.trim() && results.length <= 3 ? searchTemplates(query) : []),
+    [query, results.length],
   );
   const showLayoutBlocks =
     (activeFilter === 'All' || activeFilter === kit.layoutCategory) && query.trim() === '';
@@ -81,6 +88,7 @@ export function Library() {
           ))}
         </div>
         <KitSwitcher />
+        <p className="library__how">Click a tile to add it, or drag it onto the page.</p>
         {preview && (
           <p className="library__note" role="note">
             Previewing: the library is off. Press Esc to go back to editing.
@@ -151,8 +159,29 @@ export function Library() {
         ))}
         {grouped.length === 0 && (
           <p className="library__none">
-            Nothing matches “{query}”. Try a simpler word, such as “button”, “card” or “menu”.
+            Nothing in the library matches “{query}”.
+            {templateHits.length
+              ? ' These templates might help:'
+              : ' Try a simpler word, such as “button”, “card” or “menu”.'}
           </p>
+        )}
+        {templateHits.length > 0 && (
+          <section className="library__group" aria-label="Matching templates">
+            <h2 className="library__category">Templates</h2>
+            <ul className="library__templates">
+              {templateHits.map((t) => (
+                <li key={t.id}>
+                  <button
+                    className="btn"
+                    title={t.description}
+                    onClick={() => templateAsNewFrame({ source: 'official', templateId: t.id })}
+                  >
+                    {t.name} <span className="menu__hint">{getKit(t.kitId).shortLabel}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </aside>

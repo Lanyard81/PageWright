@@ -138,7 +138,7 @@ function Inner() {
         if (!many) downloadBlob(files[0]!.data, files[0]!.name, 'text/html');
         else downloadBlob(createZip(files), `${base}-html.zip`, 'application/zip');
       }
-      st().setNotice(many ? `Exported ${frames.length} frames.` : `Exported “${frame!.name}”.`);
+      st().setNotice(many ? `Exported ${frames.length} pages.` : `Exported “${frame!.name}”.`);
       close();
     } catch (err) {
       st().setNotice(
@@ -331,7 +331,7 @@ function Inner() {
             2,
             scale,
             setScale,
-            '2× (sharper, best for slides and high-resolution screens)',
+            '2× (sharper, best for slides and high-resolution displays)',
           )}
           {commentsOf(doc).some((c) => !c.resolved) && (
             <label className="prop-toggle" style={{ marginTop: 8 }}>

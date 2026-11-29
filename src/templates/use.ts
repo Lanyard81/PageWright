@@ -24,7 +24,7 @@ export function templateAsNewFrame(ref: TemplateRef, at?: { x: number; y: number
   const id = s.addFrameFromTemplate(t, at);
   // Bring the new frame into view once it has been measured.
   useStore.setState({ fitRequested: true });
-  s.setNotice(`Added “${t.name}” as a new frame. Undo removes it.`);
+  s.setNotice(`Added “${t.name}” as a new page. Undo removes it.`);
   void id;
 }
 

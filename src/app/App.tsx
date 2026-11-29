@@ -8,6 +8,7 @@ import { useStore } from '../store/store';
 import { ResponsiveDialog } from './ResponsiveDialog';
 import { AccessibilityDialog } from './AccessibilityDialog';
 import { SamplesDialog } from './SamplesDialog';
+import { AiInstructionsDialog } from './AiInstructionsDialog';
 import { HistoryDialog } from './HistoryDialog';
 import { CommandPalette } from './CommandPalette';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -134,6 +135,7 @@ export function App() {
       <ResponsiveDialog />
       <AccessibilityDialog />
       <SamplesDialog />
+      <AiInstructionsDialog />
       <ImportSummary />
       <ConfirmDialog />
       <Tour />

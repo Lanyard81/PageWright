@@ -2868,3 +2868,45 @@ summary.prop-section__title,
   max-width: calc(100% - 320px);
   white-space: normal;
 }
+
+.library__templates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-2);
+  margin: 0;
+  padding: 0 var(--ed-space-4);
+  list-style: none;
+}
+.library__templates .btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.menu__label-text {
+  display: block;
+  margin: var(--ed-space-2) 0 var(--ed-space-1);
+  color: var(--ed-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* The chosen option of a segmented control: a filled accent background, bold text, so it never relies on a faint tint. */
+:root .segmented .is-active,
+:root[data-look='flat'] .segmented .is-active,
+:root[data-theme='light'] .segmented .is-active {
+  background: var(--dd-accent-fill);
+  color: var(--ed-on-accent);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.import-spec__error {
+  margin: 0 0 var(--ed-space-3);
+  color: var(--ed-danger-text);
+  font-weight: 600;
+}
+.library__how {
+  margin: 0;
+  color: var(--ed-text-muted);
+  font-size: 12px;
+}

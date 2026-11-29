@@ -150,8 +150,9 @@
   border-radius: var(--ed-radius-sm);
 }
 :root[data-look='flat'] .segmented .is-active {
-  background: var(--ed-surface);
-  box-shadow: 0 0 0 1px var(--ed-border-strong);
+  background: var(--dd-accent-fill);
+  color: var(--ed-on-accent);
+  box-shadow: none;
 }
 :root[data-look='flat'] .tile,
 :root[data-look='flat'] .mockup-card,

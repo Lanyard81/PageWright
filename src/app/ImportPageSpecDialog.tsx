@@ -13,8 +13,12 @@ export function ImportPageSpecDialog() {
 
 function Inner() {
   const [text, setText] = useState('');
+  const error = useStore((s) => s.importError);
   const file = useRef<HTMLInputElement>(null);
-  const close = () => useStore.getState().setDialog(null);
+  const close = () => {
+    useStore.setState({ importError: null });
+    useStore.getState().setDialog(null);
+  };
   const run = () => {
     if (useStore.getState().importPageSpecText(text)) close();
   };
@@ -48,10 +52,18 @@ function Inner() {
         rows={10}
         spellCheck={false}
         value={text}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => {
+          setText(e.target.value);
+          useStore.setState({ importError: null });
+        }}
         onKeyDown={(e) => e.stopPropagation()}
         placeholder='{ "format": "mockup-page-spec", "version": 1, "kit": "nsw", "page": [ … ] }'
       />
+      {error && (
+        <p className="import-spec__error" role="alert">
+          {error}
+        </p>
+      )}
       <p className="modal__text">
         Don’t have one yet? Copy the instructions, paste them into an AI chat with a screenshot, and
         paste the answer here:

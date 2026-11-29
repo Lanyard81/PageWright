@@ -14,7 +14,13 @@ export async function initPersistence(): Promise<void> {
   if (ok) {
     const id = await lastMockupId();
     const doc = id ? await loadMockup(id) : null;
-    if (doc) s.loadDoc(doc);
+    if (doc) {
+      s.loadDoc(doc);
+      if (doc.frames.some((f) => f.root.length > 0))
+        s.setNotice(
+          `Opened your last mockup, “${doc.name}”. File → New mockup starts a fresh one.`,
+        );
+    }
     // The page was left while a save was waiting: a copy written at that moment may be newer.
     const recovery = readRecovery();
     if (recovery) {

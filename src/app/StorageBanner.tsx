@@ -19,7 +19,7 @@ export function StorageBanner() {
         <p>
           <strong>This mockup was changed in another tab.</strong> Saving is paused here so the
           other tab’s changes aren’t overwritten. Load the other tab’s version, or keep what is on
-          this screen (it will replace the other version the next time you change something).
+          this tab (it will replace the other version the next time you change something).
         </p>
         <div className="banner__actions">
           <button

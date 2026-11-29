@@ -42,7 +42,7 @@ export function FrameProps({ frameId }: { frameId: string }) {
   const context = { frame: frame.settings ?? NO_VALUES, kit: kitSettings, topLevel };
   return (
     <>
-      <Section title="Frame">
+      <Section title="Page">
         <p className="prop-kit" data-testid="frame-kit-info">
           <span className="badge">{kit.shortLabel}</span> {kit.name}
         </p>
@@ -249,6 +249,24 @@ export function FrameProps({ frameId }: { frameId: string }) {
         >
           Duplicate page
         </button>
+        <Field label="Duplicate as" htmlFor="frame-dup">
+          <select
+            id="frame-dup"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) st().duplicateFrame(frame.id, e.target.value as DeviceId);
+            }}
+          >
+            <option value="">Choose a device…</option>
+            {kit.devices
+              .filter((d) => d !== 'custom' && d !== frame.device)
+              .map((d) => (
+                <option key={d} value={d}>
+                  {DEVICES[d].label}
+                </option>
+              ))}
+          </select>
+        </Field>
         <button
           className="btn btn--danger"
           onClick={() => st().deleteFrame(frame.id)}

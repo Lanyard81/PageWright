@@ -170,7 +170,7 @@ function Inner() {
                 )}
                 <span className="mockup-card__meta">
                   {m.id === current.id ? 'Open now · ' : ''}
-                  {m.frames} frame{m.frames === 1 ? '' : 's'} · {when(m.updatedAt)}
+                  {m.frames} page{m.frames === 1 ? '' : 's'} · {when(m.updatedAt)}
                 </span>
                 <span className="mockup-card__actions">
                   <button className="btn" onClick={() => setRenaming(m.id)}>

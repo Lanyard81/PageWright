@@ -1,12 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSample } from './helpers';
 
 test.use({ viewport: { width: 1700, height: 1000 } });
 
 async function loadSample(page: Page) {
   await page.goto('./');
   await expect(page.getByTestId('viewport')).toHaveAttribute('data-fitted', 'true');
-  await page.getByRole('button', { name: 'File' }).click();
-  await page.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+  await openSample(page);
   await expect(page.locator('.link-badge').first()).toBeVisible();
 }
 

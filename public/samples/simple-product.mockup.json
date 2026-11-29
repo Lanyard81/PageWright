@@ -1,0 +1,286 @@
+{
+ "app": "pagewright",
+ "fileVersion": 1,
+ "savedAt": "2026-10-20T00:00:00.000Z",
+ "doc": {
+  "version": 7,
+  "id": "doc_sample_simple-product",
+  "name": "Simple product site",
+  "defaultKitId": "simple",
+  "kitVersions": {
+   "simple": "1.0.0"
+  },
+  "kitSettings": {},
+  "view": {
+   "x": 80,
+   "y": 80,
+   "zoom": 0.3
+  },
+  "frames": [
+   {
+    "id": "f_simple-product_1",
+    "name": "Landing page",
+    "kitId": "simple",
+    "device": "desktop",
+    "width": 1440,
+    "x": 0,
+    "y": 0,
+    "root": [
+     "n_simple-product_1",
+     "n_simple-product_4",
+     "n_simple-product_11",
+     "n_simple-product_15",
+     "n_simple-product_19",
+     "n_simple-product_20"
+    ],
+    "settings": {}
+   },
+   {
+    "id": "f_simple-product_2",
+    "name": "Sign in",
+    "kitId": "simple",
+    "device": "desktop",
+    "width": 1440,
+    "x": 1520,
+    "y": 0,
+    "root": [
+     "n_simple-product_26"
+    ],
+    "settings": {}
+   }
+  ],
+  "nodes": {
+   "n_simple-product_1": {
+    "id": "n_simple-product_1",
+    "type": "component",
+    "componentId": "sk-navbar",
+    "variant": "simple",
+    "props": {},
+    "text": {
+     "brand": "Acme"
+    }
+   },
+   "n_simple-product_3": {
+    "id": "n_simple-product_3",
+    "type": "component",
+    "componentId": "sk-hero",
+    "variant": "centre",
+    "props": {},
+    "text": {
+     "title": "Make something people love"
+    }
+   },
+   "n_simple-product_2": {
+    "id": "n_simple-product_2",
+    "type": "column",
+    "children": [
+     "n_simple-product_3"
+    ]
+   },
+   "n_simple-product_4": {
+    "id": "n_simple-product_4",
+    "type": "section",
+    "props": {
+     "layout": "one-column",
+     "spacing": "spacious"
+    },
+    "children": [
+     "n_simple-product_2"
+    ]
+   },
+   "n_simple-product_6": {
+    "id": "n_simple-product_6",
+    "type": "component",
+    "componentId": "sk-features",
+    "variant": "one",
+    "props": {}
+   },
+   "n_simple-product_5": {
+    "id": "n_simple-product_5",
+    "type": "column",
+    "children": [
+     "n_simple-product_6"
+    ]
+   },
+   "n_simple-product_8": {
+    "id": "n_simple-product_8",
+    "type": "component",
+    "componentId": "sk-features",
+    "variant": "one",
+    "props": {}
+   },
+   "n_simple-product_7": {
+    "id": "n_simple-product_7",
+    "type": "column",
+    "children": [
+     "n_simple-product_8"
+    ]
+   },
+   "n_simple-product_10": {
+    "id": "n_simple-product_10",
+    "type": "component",
+    "componentId": "sk-features",
+    "variant": "one",
+    "props": {}
+   },
+   "n_simple-product_9": {
+    "id": "n_simple-product_9",
+    "type": "column",
+    "children": [
+     "n_simple-product_10"
+    ]
+   },
+   "n_simple-product_11": {
+    "id": "n_simple-product_11",
+    "type": "section",
+    "props": {
+     "layout": "three-columns",
+     "background": "soft"
+    },
+    "children": [
+     "n_simple-product_5",
+     "n_simple-product_7",
+     "n_simple-product_9"
+    ]
+   },
+   "n_simple-product_13": {
+    "id": "n_simple-product_13",
+    "type": "component",
+    "componentId": "sk-heading",
+    "variant": "h2",
+    "props": {},
+    "text": {
+     "text": "How it works"
+    }
+   },
+   "n_simple-product_14": {
+    "id": "n_simple-product_14",
+    "type": "component",
+    "componentId": "sk-steps",
+    "variant": "three",
+    "props": {}
+   },
+   "n_simple-product_12": {
+    "id": "n_simple-product_12",
+    "type": "column",
+    "children": [
+     "n_simple-product_13",
+     "n_simple-product_14"
+    ]
+   },
+   "n_simple-product_15": {
+    "id": "n_simple-product_15",
+    "type": "section",
+    "props": {
+     "layout": "one-column"
+    },
+    "children": [
+     "n_simple-product_12"
+    ]
+   },
+   "n_simple-product_17": {
+    "id": "n_simple-product_17",
+    "type": "component",
+    "componentId": "sk-heading",
+    "variant": "h2",
+    "props": {
+     "align": "center"
+    },
+    "text": {
+     "text": "Ready when you are"
+    }
+   },
+   "n_simple-product_18": {
+    "id": "n_simple-product_18",
+    "type": "component",
+    "componentId": "sk-button",
+    "variant": "primary",
+    "props": {
+     "align": "center",
+     "goto": "f_simple-product_2"
+    },
+    "text": {
+     "label": "Get started"
+    }
+   },
+   "n_simple-product_16": {
+    "id": "n_simple-product_16",
+    "type": "column",
+    "children": [
+     "n_simple-product_17",
+     "n_simple-product_18"
+    ]
+   },
+   "n_simple-product_19": {
+    "id": "n_simple-product_19",
+    "type": "section",
+    "props": {
+     "layout": "one-column",
+     "background": "accent",
+     "spacing": "spacious"
+    },
+    "children": [
+     "n_simple-product_16"
+    ]
+   },
+   "n_simple-product_20": {
+    "id": "n_simple-product_20",
+    "type": "component",
+    "componentId": "sk-footer",
+    "variant": "simple",
+    "props": {}
+   },
+   "n_simple-product_21": {
+    "id": "n_simple-product_21",
+    "type": "column",
+    "children": []
+   },
+   "n_simple-product_23": {
+    "id": "n_simple-product_23",
+    "type": "component",
+    "componentId": "sk-form",
+    "variant": "login",
+    "props": {}
+   },
+   "n_simple-product_24": {
+    "id": "n_simple-product_24",
+    "type": "component",
+    "componentId": "sk-paragraph",
+    "variant": "small",
+    "props": {},
+    "text": {
+     "text": "Forgot your password?"
+    }
+   },
+   "n_simple-product_22": {
+    "id": "n_simple-product_22",
+    "type": "column",
+    "children": [
+     "n_simple-product_23",
+     "n_simple-product_24"
+    ]
+   },
+   "n_simple-product_25": {
+    "id": "n_simple-product_25",
+    "type": "column",
+    "children": []
+   },
+   "n_simple-product_26": {
+    "id": "n_simple-product_26",
+    "type": "section",
+    "props": {
+     "layout": "three-columns",
+     "spacing": "spacious"
+    },
+    "children": [
+     "n_simple-product_21",
+     "n_simple-product_22",
+     "n_simple-product_25"
+    ]
+   }
+  },
+  "images": {}
+ },
+ "templates": [],
+ "components": []
+}

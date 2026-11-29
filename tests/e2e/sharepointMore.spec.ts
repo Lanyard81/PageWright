@@ -30,8 +30,9 @@ test('SharePoint templates: two groups, search, and a click makes a page with it
   await expect(page.getByTestId('template-tile')).toHaveCount(1);
 
   await page.getByTestId('template-tile').first().click();
-  await expect(page.locator('iframe.frame__iframe')).toHaveCount(3);
-  const made = page.frameLocator('iframe.frame__iframe').nth(2);
+  // The selected page is empty, so the template fills it instead of adding another.
+  await expect(page.locator('iframe.frame__iframe')).toHaveCount(2);
+  const made = page.frameLocator('iframe.frame__iframe').nth(1);
   await expect(made.locator('.sp-site')).toHaveCount(1);
   await expect(made.locator('aside.sp-section--vertical .sp-weather')).toHaveCount(1);
   await expect(made.locator('.sp-hero--layers')).toHaveCount(1);

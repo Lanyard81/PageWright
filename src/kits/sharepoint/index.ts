@@ -1,3 +1,4 @@
+import { templateSample } from '../templateSample';
 import type { Catalogue } from '../../catalogue/types';
 import data from './catalogue/generated/catalogue.json';
 import { SP_LAYOUT_BLOCKS } from './blocks';
@@ -85,6 +86,15 @@ export const sharepointKit: Kit = {
   pageSpec: sharepointPageSpec,
   templates: SP_TEMPLATES,
   templateGroups: ['Home pages', 'Pages'],
-  samples: [],
+  samples: [
+    templateSample({
+      kitId: 'sharepoint',
+      kitVersion: SP_VERSION,
+      id: 'sharepoint-team-site',
+      name: 'SharePoint team site',
+      description: 'A team home page and a topic page, as a SharePoint site looks.',
+      templates: SP_TEMPLATES.filter((t) => ['sp-team-home', 'sp-topic'].includes(t.id)),
+    }),
+  ],
   devices: ['iphone', 'android', 'tablet', 'desktop', 'custom'],
 };

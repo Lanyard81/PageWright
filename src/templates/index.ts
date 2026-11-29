@@ -49,3 +49,34 @@ export function instantiateSaved(t: SavedTemplate, makeId: MakeId = newId): Inst
     ...(t.settings ? { settings: t.settings } : {}),
   };
 }
+
+const TEMPLATE_SYNONYMS: Record<string, string[]> = {
+  login: ['sign', 'in'],
+  signin: ['sign', 'in'],
+  logon: ['sign', 'in'],
+  register: ['sign', 'up'],
+  signup: ['sign', 'up'],
+  map: ['maps'],
+  home: ['homepage'],
+  landing: ['landing'],
+};
+
+const words = (text: string) =>
+  text
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+const stemWord = (w: string) => (w.length > 3 ? w.replace(/(es|s)$/, '') : w);
+
+/** Official templates that answer a typed word ("login" finds Sign in, "map" finds the Maps templates), across kits. */
+export function searchTemplates(query: string, limit = 6): TemplateDef[] {
+  const terms = words(query).flatMap((t) => TEMPLATE_SYNONYMS[t] ?? [t]);
+  if (terms.length === 0) return [];
+  const want = [...new Set(terms.map(stemWord))];
+  return OFFICIAL_TEMPLATES.filter((t) => {
+    const have = new Set(words(`${t.name} ${t.group} ${t.description}`).map(stemWord));
+    return want.every(
+      (w) => have.has(w) || [...have].some((h) => h.startsWith(w) && w.length >= 3),
+    );
+  }).slice(0, limit);
+}

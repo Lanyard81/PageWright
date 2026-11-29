@@ -232,7 +232,8 @@ export function Templates() {
         />
         <KitSwitcher />
         <p className="library__target">
-          Click to add as a new page, or drag onto a page to replace its content.
+          Click a template to start a new page from it (an empty selected page is filled), or drag
+          it onto a page to replace that page’s content.
         </p>
       </div>
       <div className="library__scroll">

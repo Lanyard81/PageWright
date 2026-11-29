@@ -419,7 +419,9 @@ export function Layers() {
         {!isCollapsed && frame.root.length > 0 && (
           <div role="group">{frame.root.map((id) => renderNode(id, 1))}</div>
         )}
-        {frame.root.length === 0 && <p className="layer-empty">Empty page</p>}
+        {frame.root.length === 0 && (
+          <p className="layer-empty">Empty page. Add something from the Library tab.</p>
+        )}
       </div>
     );
   };

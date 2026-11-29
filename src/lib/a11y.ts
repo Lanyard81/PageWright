@@ -9,7 +9,19 @@ export interface A11yIssue {
   message: string;
   /** The component it is in (a node id), if known. */
   nodeId: string | null;
+  /** For a picture the person added: which picture slot, so its description can be written in place. */
+  imageKey?: string;
 }
+
+/** The WCAG 2.2 success criterion each rule comes from, for people who need to cite it. */
+export const WCAG: Record<A11yIssue['rule'], string> = {
+  'heading-order': 'WCAG 1.3.1 Info and Relationships (2.4.6 Headings and Labels)',
+  'heading-empty': 'WCAG 1.3.1 Info and Relationships',
+  'link-name': 'WCAG 2.4.4 Link Purpose, 4.1.2 Name, Role, Value',
+  'form-label': 'WCAG 1.3.1 Info and Relationships, 3.3.2 Labels or Instructions',
+  'image-alt': 'WCAG 1.1.1 Non-text Content',
+  contrast: 'WCAG 1.4.3 Contrast (Minimum)',
+};
 
 const nodeOf = (el: Element): string | null =>
   el.closest('[data-node]')?.getAttribute('data-node') ?? null;
@@ -87,24 +99,41 @@ export function checkStructure(root: ParentNode): A11yIssue[] {
       });
   }
 
-  const doc = (root as Document).ownerDocument ?? (root as Document);
   for (const el of root.querySelectorAll('input, select, textarea')) {
     const type = (el.getAttribute('type') ?? 'text').toLowerCase();
     if (['hidden', 'submit', 'button', 'reset', 'image'].includes(type)) continue;
     const id = el.getAttribute('id');
-    const labelled =
+    const labels = [
+      el.closest('label'),
+      ...(id
+        ? [...root.querySelectorAll('label[for]')].filter((l) => l.getAttribute('for') === id)
+        : []),
+    ].filter((l): l is HTMLLabelElement => !!l);
+    const named =
       !!el.getAttribute('aria-label')?.trim() ||
       !!el.getAttribute('aria-labelledby') ||
       !!el.getAttribute('title')?.trim() ||
-      !!el.closest('label') ||
-      (!!id && [...doc.querySelectorAll('label[for]')].some((l) => l.getAttribute('for') === id));
-    if (!labelled)
+      labels.some((l) => textOf(l) !== '');
+    if (!named)
       issues.push({
         rule: 'form-label',
         severity: 'error',
-        message: 'A form field has no label.',
+        message:
+          labels.length > 0
+            ? 'A form field’s label is empty, so it is announced with no name.'
+            : 'A form field has no label.',
         nodeId: nodeOf(el),
       });
+  }
+  // A picture with no alt attribute at all (a placeholder included) is read out by its file name.
+  for (const img of root.querySelectorAll('img')) {
+    if (img.getAttribute('aria-hidden') === 'true' || img.hasAttribute('alt')) continue;
+    issues.push({
+      rule: 'image-alt',
+      severity: 'error',
+      message: 'A picture has no alt attribute, so a screen reader may read its file name.',
+      nodeId: nodeOf(img),
+    });
   }
   return issues;
 }
@@ -126,6 +155,9 @@ export function checkImages(
           message:
             'A picture has no description (alt text). Describe it, or leave it empty only if it is purely decoration.',
           nodeId: id,
+          imageKey: Object.keys(images as object).find(
+            (k) => (images as Record<string, unknown>)[k] === entry,
+          ),
         });
   }
   return issues;

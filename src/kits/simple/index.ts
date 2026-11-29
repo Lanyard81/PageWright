@@ -1,3 +1,4 @@
+import { templateSample } from '../templateSample';
 import type { Catalogue } from '../../catalogue/types';
 import data from './catalogue/generated/catalogue.json';
 import { SIMPLE_LAYOUT_BLOCKS } from './blocks';
@@ -61,6 +62,18 @@ export const simpleKit: Kit = {
   pageSpec: simplePageSpec,
   templates: SIMPLE_TEMPLATES,
   templateGroups: ['Pages', 'Phone'],
-  samples: [],
+  samples: [
+    templateSample({
+      kitId: 'simple',
+      kitVersion: SIMPLE_VERSION,
+      id: 'simple-product',
+      name: 'Simple product site',
+      description: 'A landing page that leads to a sign-in page, in the Simple kit.',
+      templates: SIMPLE_TEMPLATES.filter((t) =>
+        ['simple-landing', 'simple-sign-in'].includes(t.id),
+      ),
+      link: 'sk-button',
+    }),
+  ],
   devices: ['iphone', 'android', 'tablet', 'desktop', 'custom'],
 };

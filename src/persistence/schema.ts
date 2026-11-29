@@ -319,7 +319,7 @@ function cleanComments(raw: unknown, frameIds: Set<string>): Comment[] {
 }
 
 function validateCurrent(raw: Record<string, unknown>): MockupDoc {
-  if (!Array.isArray(raw.frames)) throw new FileError('This mockup has no frames.');
+  if (!Array.isArray(raw.frames)) throw new FileError('This mockup has no pages.');
   if (raw.frames.length > MAX_FRAMES)
     throw new FileError('This mockup has too many pages to open.');
 

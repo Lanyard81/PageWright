@@ -173,6 +173,7 @@ interface State {
     | 'responsive'
     | 'accessibility'
     | 'samples'
+    | 'aiInstructions'
     | null;
   /** The frame a dialog is about (Save as template). */
   dialogFrameId: string | null;
@@ -235,6 +236,8 @@ interface State {
   showLinks: boolean;
   /** The view to go back to when Preview ends (Preview zooms to the page). UI only. */
   previewReturn: { view: View; autoFit: boolean } | null;
+  /** Why the last page-description import failed, shown inside the import dialog. UI only. */
+  importError: string | null;
   /** How many times an item has been selected, so the tour can tell a fresh click from an old selection. UI only. */
   selectCount: number;
   /** Counts up each time the tour is asked for again (Help → Replay the tour). UI-only. */
@@ -540,6 +543,18 @@ function starterPage(doc: MockupDoc): Frame | undefined {
     : undefined;
 }
 
+/** The selected page when it is empty and nothing points at it: a template used now fills it rather than adding another. */
+function selectedEmptyPage(s: Store): Frame | undefined {
+  const f = s.doc.frames.find((x) => x.id === s.selectedFrameId);
+  return f &&
+    f.root.length === 0 &&
+    !f.reference &&
+    !s.doc.comments?.some((c) => c.frameId === f.id) &&
+    !Object.values(s.doc.nodes).some((n) => n.props?.goto === f.id)
+    ? f
+    : undefined;
+}
+
 /** Slide the view (keeping the zoom) so a newly added page is on screen. */
 const revealFrame = (s: Store, doc: MockupDoc, f: Frame): MockupDoc => ({
   ...doc,
@@ -703,6 +718,7 @@ export const useStore = create<Store>((set, get) => ({
   showStructure: readShowStructure(),
   showLinks: readShowLinks(),
   previewReturn: null,
+  importError: null,
   selectCount: 0,
   fitted: false,
   renameRequest: null,
@@ -819,9 +835,13 @@ export const useStore = create<Store>((set, get) => ({
     try {
       pages = importPageSpec(text, get().doc.defaultKitId);
     } catch (err) {
-      set({ notice: err instanceof Error ? err.message : 'That page spec could not be imported.' });
+      const message =
+        err instanceof Error ? err.message : 'That page description could not be imported.';
+      // In the import dialog the reason is shown right there; elsewhere (a paste) it is a notice.
+      set((s) => (s.dialog === 'importSpec' ? { importError: message } : { notice: message }));
       return false;
     }
+    set({ importError: null });
     set((s) => {
       const starter = starterPage(s.doc);
       const kept = starter ? [] : s.doc.frames;
@@ -944,8 +964,9 @@ export const useStore = create<Store>((set, get) => ({
   addFrameFromTemplate: (template, at) => {
     const id = newId('f');
     set((s) => {
-      const starter = at ? undefined : starterPage(s.doc);
-      const kept = starter ? [] : s.doc.frames;
+      const starter = at ? undefined : (starterPage(s.doc) ?? selectedEmptyPage(s));
+      const at0 = starter ? s.doc.frames.indexOf(starter) : -1;
+      const kept = starter ? s.doc.frames.filter((f) => f !== starter) : s.doc.frames;
       const right = Math.max(-FRAME_GAP, ...s.doc.frames.map((f) => f.x + f.width));
       const frame: Frame = {
         id,
@@ -955,13 +976,13 @@ export const useStore = create<Store>((set, get) => ({
         device: template.device,
         width: template.width,
         x: Math.round(at?.x ?? (starter ? starter.x : right + FRAME_GAP)),
-        y: Math.round(at?.y ?? s.doc.frames[0]?.y ?? 0),
+        y: Math.round(at?.y ?? starter?.y ?? s.doc.frames[0]?.y ?? 0),
         root: template.root,
       };
       const next: MockupDoc = {
         ...withKitVersion(s.doc, template.kitId),
         ...(starter && s.doc.startFrameId === starter.id ? { startFrameId: undefined } : {}),
-        frames: [...kept, frame],
+        frames: at0 >= 0 ? [...kept.slice(0, at0), frame, ...kept.slice(at0)] : [...kept, frame],
         nodes: { ...s.doc.nodes, ...template.nodes },
         images: { ...s.doc.images, ...template.images },
       };

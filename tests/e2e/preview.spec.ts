@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { addFromLibrary } from './helpers';
+import { addFromLibrary, openSample } from './helpers';
 
 const view = (page: Page) =>
   page.getByTestId('world').evaluate((el) => {
@@ -57,8 +57,7 @@ for (const width of [900, 1024, 1280, 1440, 1920]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
-    await page.getByRole('button', { name: 'File' }).click();
-    await page.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+    await openSample(page);
     const toast = page.locator('.toast');
     await expect(toast).toBeVisible();
     const boxes = await page.evaluate(() => {

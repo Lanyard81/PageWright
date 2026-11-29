@@ -90,3 +90,34 @@ describe('samples', () => {
     });
   }
 });
+
+describe('using a template while an empty page is selected', () => {
+  it('fills that page (one undo step) instead of adding another', async () => {
+    const { createDoc, useStore } = await import('../src/store/store');
+    const { OFFICIAL_TEMPLATES, instantiateOfficial } = await import('../src/templates');
+    const s = () => useStore.getState();
+    useStore.setState({ doc: createDoc(), past: [], future: [] });
+    s().addComponent(s().doc.frames[0]!.id, 'heading', 'h1');
+    s().addFrame('desktop');
+    const empty = s().doc.frames[1]!;
+    s().selectFrame(empty.id);
+    const before = s().past.length;
+    s().addFrameFromTemplate(instantiateOfficial(OFFICIAL_TEMPLATES[0]!));
+    expect(s().doc.frames).toHaveLength(2);
+    expect(s().doc.frames[1]!.x).toBe(empty.x);
+    expect(s().doc.frames[1]!.root.length).toBeGreaterThan(0);
+    expect(s().past.length).toBe(before + 1);
+    s().undo();
+    expect(s().doc.frames[1]!.id).toBe(empty.id);
+  });
+  it('still adds a page when the selected page has content', async () => {
+    const { createDoc, useStore } = await import('../src/store/store');
+    const { OFFICIAL_TEMPLATES, instantiateOfficial } = await import('../src/templates');
+    const s = () => useStore.getState();
+    useStore.setState({ doc: createDoc(), past: [], future: [] });
+    s().addComponent(s().doc.frames[0]!.id, 'heading', 'h1');
+    s().selectFrame(s().doc.frames[0]!.id);
+    s().addFrameFromTemplate(instantiateOfficial(OFFICIAL_TEMPLATES[0]!));
+    expect(s().doc.frames).toHaveLength(2);
+  });
+});

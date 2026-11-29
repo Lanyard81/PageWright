@@ -4,10 +4,9 @@ import { DEVICES } from '../store/types';
 import { copySelectionHtml } from '../export/copy';
 import { KITS, getKit } from '../kits';
 import { FRAME_SIZES } from '../lib/frameSizes';
-import { loadSample, pickMockupFile, saveToFile, startNewMockup } from '../persistence/file';
+import { pickMockupFile, saveToFile, startNewMockup } from '../persistence/file';
 import { DocName } from './DocName';
 import { applyLook, applyTheme, readLook, readTheme, type Look, type Theme } from './theme';
-import { copyPageSpecInstructions } from '../export/pageSpec';
 import { Menu } from './Menu';
 import { Overflow, type OverflowItem } from './Overflow';
 import { Icon } from './Icon';
@@ -50,6 +49,9 @@ export function Toolbar() {
           label="Add page"
           header={
             <>
+              <span className="menu__label-text" aria-hidden="true">
+                Layout
+              </span>
               <div
                 className="segmented segmented--block"
                 role="group"
@@ -75,26 +77,31 @@ export function Toolbar() {
                 ))}
               </div>
               {KITS.length > 1 ? (
-                <div
-                  className="segmented segmented--block"
-                  role="group"
-                  aria-label="Style kit for the new page"
-                >
-                  {KITS.map((k) => (
-                    <button
-                      key={k.id}
-                      className={k.id === newFrameKit ? 'is-active' : ''}
-                      aria-pressed={k.id === newFrameKit}
-                      title={k.name}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        s.getState().setNewFrameKit(k.id);
-                      }}
-                    >
-                      {k.shortLabel}
-                    </button>
-                  ))}
-                </div>
+                <>
+                  <span className="menu__label-text" aria-hidden="true">
+                    Style kit
+                  </span>
+                  <div
+                    className="segmented segmented--block"
+                    role="group"
+                    aria-label="Style kit for the new page"
+                  >
+                    {KITS.map((k) => (
+                      <button
+                        key={k.id}
+                        className={k.id === newFrameKit ? 'is-active' : ''}
+                        aria-pressed={k.id === newFrameKit}
+                        title={k.name}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          s.getState().setNewFrameKit(k.id);
+                        }}
+                      >
+                        {k.shortLabel}
+                      </button>
+                    ))}
+                  </div>
+                </>
               ) : null}
             </>
           }
@@ -316,7 +323,7 @@ export function Toolbar() {
     },
     {
       key: 'help',
-      priority: 4,
+      priority: 8,
       label: 'Help',
       node: (
         <Menu
@@ -372,11 +379,11 @@ export function Toolbar() {
               hint: 'save and restore',
               onSelect: () => s.getState().setDialog('history'),
             },
-            ...KITS.flatMap((k) => k.samples).map((d, i) => ({
-              label: `Sample: ${d.name}`,
-              separatorBefore: i === 0,
-              onSelect: () => loadSample(d.id),
-            })),
+            {
+              label: 'Try a sample…',
+              separatorBefore: true,
+              onSelect: () => s.getState().setDialog('samples'),
+            },
             { label: 'Open file…', separatorBefore: true, onSelect: pickMockupFile },
             { label: 'Save to file', hint: '.mockup.json', onSelect: saveToFile },
             {
@@ -385,11 +392,11 @@ export function Toolbar() {
               separatorBefore: true,
               onSelect: () => s.getState().setDialog('importSpec'),
             },
-            ...KITS.map((k) => ({
-              label: `Copy AI instructions (${k.shortLabel})`,
+            {
+              label: 'Copy AI instructions…',
               hint: 'to describe a screenshot as a page',
-              onSelect: () => void copyPageSpecInstructions(k.id),
-            })),
+              onSelect: () => s.getState().setDialog('aiInstructions'),
+            },
             {
               label: 'Export…',
               hint: 'PNG, PDF, HTML',

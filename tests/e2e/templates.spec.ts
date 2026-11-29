@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { addFromLibrary, centre, dragBetween } from './helpers';
+import { addFromLibrary, centre, dragBetween, openSample } from './helpers';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('./');
@@ -83,14 +83,12 @@ test('an empty frame offers templates and the File menu opens samples', async ({
     'aria-selected',
     'true',
   );
-  await page.getByRole('button', { name: 'File' }).click();
-  await page.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+  await openSample(page);
   await expect(frames(page)).toHaveCount(3);
 });
 
 test('Preview follows go-to-frame links in a sample, with Back and Close', async ({ page }) => {
-  await page.getByRole('button', { name: 'File' }).click();
-  await page.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+  await openSample(page);
   await page.getByRole('button', { name: 'Preview', exact: true }).click();
   const first = page.frameLocator('iframe.frame__iframe').first();
   await first.locator('[data-goto]').first().click();

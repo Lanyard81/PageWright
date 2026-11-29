@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { openSample } from './helpers';
 import { runAxe } from './axe';
 
 /** Screens that earlier axe runs never reached: a loaded sample with a hero selected, and the Images group. */
@@ -6,8 +7,7 @@ const SCREENS: [string, (p: Page) => Promise<void>][] = [
   [
     'the Licence renewal sample with the hero selected',
     async (p) => {
-      await p.getByRole('button', { name: 'File' }).click();
-      await p.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+      await openSample(p);
       await p.waitForTimeout(800);
       await p
         .frameLocator('iframe.frame__iframe')
@@ -20,8 +20,7 @@ const SCREENS: [string, (p: Page) => Promise<void>][] = [
   [
     'Properties scrolled to Images',
     async (p) => {
-      await p.getByRole('button', { name: 'File' }).click();
-      await p.getByRole('menuitem', { name: /Sample: Licence renewal/ }).click();
+      await openSample(p);
       await p.waitForTimeout(800);
       await p
         .frameLocator('iframe.frame__iframe')

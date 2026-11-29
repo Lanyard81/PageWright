@@ -28,6 +28,7 @@ function Inner() {
             </div>
             <button
               className="btn btn--primary"
+              aria-label={`Open ${d.name}`}
               onClick={() => {
                 close();
                 loadSample(d.id);

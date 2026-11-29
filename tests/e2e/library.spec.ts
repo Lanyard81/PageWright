@@ -25,7 +25,7 @@ test('search filters instantly and category chips narrow the list', async ({ pag
   await expect(page.getByTestId('component-accordion')).toBeVisible();
   await expect(page.getByTestId('component-button')).toHaveCount(0);
   await page.getByLabel('Search components').fill('zzzz');
-  await expect(page.getByText('Nothing matches')).toBeVisible();
+  await expect(page.getByText(/Nothing (in the library )?matches/)).toBeVisible();
   await page.getByLabel('Search components').fill('');
   await page.getByRole('button', { name: 'Forms', exact: true }).click();
   await expect(page.getByTestId('component-select')).toBeVisible();
@@ -78,4 +78,15 @@ test('variants of the same component can be added side by side', async ({ page }
   await addFromLibrary(page, 'button', 'Danger');
   await expect(home(page).locator('.nsw-button--dark')).toHaveCount(1);
   await expect(home(page).locator('.nsw-button--danger')).toHaveCount(1);
+});
+
+test('a word with no component shows matching templates beneath, and a click makes the page', async ({
+  page,
+}) => {
+  await page.getByLabel('Search components').fill('login');
+  const hits = page.getByRole('region', { name: 'Matching templates' });
+  await expect(hits.getByRole('button', { name: /Sign in/ })).toBeVisible();
+  await hits.getByRole('button', { name: /Sign in/ }).click();
+  await expect(page.locator('.frame')).toHaveCount(1); // fills the empty starter page
+  await expect(page.getByTestId('frame-kit').first()).toHaveText('Simple');
 });

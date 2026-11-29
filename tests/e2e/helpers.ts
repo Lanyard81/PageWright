@@ -58,3 +58,13 @@ export async function openSection(page: Page, title: string) {
   const open = await summary.evaluate((el) => (el.parentElement as HTMLDetailsElement).open);
   if (!open) await summary.click();
 }
+
+/** Open one of the built-in samples from the File menu's sample dialog. */
+export async function openSample(page: Page, name: RegExp | string = /Licence renewal/) {
+  await page.getByRole('button', { name: 'File', exact: true }).click();
+  await page.getByRole('menuitem', { name: 'Try a sample…' }).click();
+  await page
+    .getByRole('button', { name: typeof name === 'string' ? `Open ${name}` : name })
+    .first()
+    .click();
+}

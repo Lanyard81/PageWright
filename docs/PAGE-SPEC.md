@@ -212,7 +212,7 @@ Each entry may have `variant`, `text`, `props` (the options), `hide` (optional p
 - **Section**: `{ "section": { "layout": "two-columns", "background": "soft" }, "columns": [ [webpart, …], [webpart, …] ] }`. One list per column.
 - **Layouts** (`section.layout`): `one-column`, `two-columns`, `three-columns`, `one-third-left` (2 columns), `one-third-right` (2 columns), `full-width` (1), `vertical` (1), `flexible` (1). Extra columns are merged into the last; missing ones are left empty.
 - **Web part**: `{ "component": "sp-news", "variant": "list", "text": { … }, "props": { … }, "hide": [ … ] }`.
-- **Frame settings** (`settings`, top of the file): the site (communication or team), suite bar, header, navigation, footer and page title area. See the settings table below. Menus and footer links are lists: `"navItems": [ { "label": "Home" }, { "label": "News", "children": [ { "label": "Latest" } ] } ]`.
+- **Page settings** (`settings`, top of the file): the site (communication or team), suite bar, header, navigation, footer and page title area. See the settings table below. Menus and footer links are lists: `"navItems": [ { "label": "Home" }, { "label": "News", "children": [ { "label": "Latest" } ] } ]`.
 
 ### Rules
 

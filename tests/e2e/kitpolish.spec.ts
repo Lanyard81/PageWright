@@ -13,6 +13,7 @@ const tiles = (page: Page) => page.locator('[data-testid=template-tile]');
 test('in every NSW template a section heading sits at least 16px below the item above it', async ({
   page,
 }) => {
+  test.setTimeout(180_000);
   const count = await tiles(page).count();
   expect(count).toBeGreaterThan(15);
   const problems: string[] = [];
@@ -22,7 +23,18 @@ test('in every NSW template a section heading sits at least 16px below the item 
     await tile.locator('button').first().click();
     const frame = page.locator('iframe.frame__iframe').last();
     await expect(frame).toBeVisible();
-    await page.waitForTimeout(300);
+    // Wait until the page has rendered and stopped changing height, instead of a fixed pause.
+    await expect
+      .poll(async () => {
+        const h = () =>
+          frame.evaluate(
+            (el) => (el as HTMLIFrameElement).contentDocument!.getElementById('root')!.offsetHeight,
+          );
+        const a = await h();
+        await page.waitForTimeout(150);
+        return a > 0 && a === (await h());
+      })
+      .toBe(true);
     const gaps = await frame.evaluate((el) => {
       const doc = (el as HTMLIFrameElement).contentDocument!;
       const out: string[] = [];

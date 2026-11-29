@@ -119,7 +119,7 @@ describe('untrusted input is refused or repaired', () => {
     );
     reject(
       mutate((d) => (d.frames = 'x')),
-      /no frames/,
+      /no pages/,
     );
     reject(
       mutate((d) => (d.nodes = null)),
