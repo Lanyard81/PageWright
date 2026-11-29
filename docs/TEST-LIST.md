@@ -84,3 +84,5 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 **Kits (M12)** 66. Templates → NSW → Application: work dashboard: each group heading has clear space above it. Select a paragraph below a heading in an NSW page: Properties has "Space above" (try Large, then Auto). Simple → Landing page: the last button is centred under its heading. Simple page: the "Accent colour on this page" swatches appear only after ticking "Use a different accent".
 
 **Panel fit (N1)** 67. Add a Callout (NSW): Properties shows Space above as a drop-down, Duplicate and Copy HTML side by side, and a full-width "Delete callout". Nothing is cut off at 1024 wide. Dark looks: the image drop hint and the "Fold · 900px" label are readable.
+
+**Left tabs (N2)** 68. At 1024 and 1280 wide, Library, Templates, Layers and Comments are all on the tab row (icons when narrow). Arrow keys move between them.

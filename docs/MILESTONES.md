@@ -409,3 +409,8 @@ Brief: `docs/SHAREPOINT-PROMPT.md`. Reference: `docs/SHAREPOINT-OOB.md`. The bri
 - NEW-03: the image drop hint uses paper ink on its paper chip (4.5:1 or better in all four looks).
 - NEW-04: the fold line and label use a new dark-red token (`--ed-fold`, white text 6:1).
 - Test gap closed: axe now runs on the Licence renewal sample with the hero selected and on Properties scrolled to Images, in all four looks (`axescreens.spec.ts`).
+
+### N2: All four left tabs, at every width (done)
+
+- NEW-01, NAV-04, PERF-10, A11Y-03: Library, Templates, Layers and Comments always show as a single flat tab list (icon and name; icon only, with the name as accessible label and tooltip, when the panel is under 340px). The tab overflow and its nested tablist are gone, so the critical `aria-required-children` finding cannot occur. Arrow keys, Home, End and the single Tab stop are kept.
+- Tests: at 1024, 1280 and 1440, all four tabs are visible, inside the panel, and axe shows no critical or serious problems with each tab active (`lefttabs.spec.ts`).

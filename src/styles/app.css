@@ -2700,3 +2700,26 @@ summary.prop-section__title,
   min-width: 0;
   padding: 0 var(--ed-space-2);
 }
+
+/* The four left tabs always show: icon and name side by side, icon only when the panel is narrow. */
+.left {
+  container-type: inline-size;
+}
+.left .tabs {
+  gap: 0;
+  padding: var(--ed-space-2) var(--ed-space-2) 0;
+}
+.left .tabs__tab {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px var(--ed-space-2);
+}
+@container (max-width: 340px) {
+  .left .tabs__label {
+    display: none;
+  }
+}

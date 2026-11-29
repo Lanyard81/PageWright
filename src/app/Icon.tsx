@@ -22,6 +22,10 @@ const PATHS = {
   grid: 'M2.5 2.5h11v11h-11zM8 2.5v11M2.5 8h11',
   column: 'M5 2.5h6v11H5zM8 2.5v11',
   component: 'M8 2l5 6-5 6-5-6z',
+  library: 'M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9H7v4.5H2.5zM9 9h4.5v4.5H9z',
+  templates: 'M2.5 2.5h11v11h-11zM2.5 6h11M6 6v7.5',
+  layers: 'M8 2.5l6 3-6 3-6-3zM2 8.5l6 3 6-3M2 11l6 3 6-3',
+  comments: 'M2.5 3h11v7.5H8L5 13.5v-3H2.5z',
 } as const;
 
 export type IconName = keyof typeof PATHS;

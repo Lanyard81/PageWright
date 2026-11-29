@@ -1,7 +1,7 @@
 import { useStore } from '../store/store';
 import { Comments } from './Comments';
 import { Layers } from './Layers';
-import { Overflow } from './Overflow';
+import { Icon } from './Icon';
 import { Library } from './Library';
 import { Templates } from './Templates';
 
@@ -23,14 +23,13 @@ export function LeftPanel() {
       tabIndex={-1}
       aria-label="Library, templates, layers and comments"
     >
-      <Overflow
+      <div
         className="tabs"
         role="tablist"
+        aria-label="Left panel"
         onKeyDown={(e) => {
           if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-          const tabs = Array.from(
-            e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
-          ).filter((el) => el.offsetParent !== null && !el.closest('.overflow__pop'));
+          const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
           const i = tabs.indexOf(document.activeElement as HTMLElement);
           if (i < 0) return;
           e.preventDefault();
@@ -42,28 +41,27 @@ export function LeftPanel() {
                 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
           const target = tabs[next]!;
           target.focus();
-          const id = target.id.replace('tab-', '') as (typeof TABS)[number][0];
-          if (target.id.startsWith('tab-')) setTab(id);
+          setTab(target.id.replace('tab-', '') as (typeof TABS)[number][0]);
         }}
-        activeKey={tab}
-        items={TABS.map(([t, label]) => ({
-          key: t,
-          label,
-          node: (
-            <button
-              role="tab"
-              id={`tab-${t}`}
-              aria-selected={tab === t}
-              aria-controls={`panel-${t}`}
-              tabIndex={tab === t ? 0 : -1}
-              className={`tabs__tab${tab === t ? ' is-active' : ''}`}
-              onClick={() => setTab(t)}
-            >
-              {label}
-            </button>
-          ),
-        }))}
-      />
+      >
+        {TABS.map(([t, label]) => (
+          <button
+            key={t}
+            role="tab"
+            id={`tab-${t}`}
+            aria-selected={tab === t}
+            aria-controls={`panel-${t}`}
+            aria-label={label}
+            title={label}
+            tabIndex={tab === t ? 0 : -1}
+            className={`tabs__tab${tab === t ? ' is-active' : ''}`}
+            onClick={() => setTab(t)}
+          >
+            <Icon name={t} size={16} />
+            <span className="tabs__label">{label}</span>
+          </button>
+        ))}
+      </div>
       {/* Both stay mounted so the library keeps its scroll position, search and thumbnails. */}
       <div
         id="panel-library"
