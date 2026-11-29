@@ -968,9 +968,13 @@ export const useStore = create<Store>((set, get) => ({
       const at0 = starter ? s.doc.frames.indexOf(starter) : -1;
       const kept = starter ? s.doc.frames.filter((f) => f !== starter) : s.doc.frames;
       const right = Math.max(-FRAME_GAP, ...s.doc.frames.map((f) => f.x + f.width));
+      // Several templates share a plain name now ("Featured list"): a page's name stays unique.
+      const taken = new Set(kept.map((f) => f.name));
+      let name = template.name;
+      for (let n = 2; taken.has(name); n++) name = `${template.name} ${n}`;
       const frame: Frame = {
         id,
-        name: template.name,
+        name,
         kitId: template.kitId,
         ...(template.settings ? { settings: template.settings } : {}),
         device: template.device,

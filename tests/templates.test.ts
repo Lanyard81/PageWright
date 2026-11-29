@@ -121,3 +121,19 @@ describe('using a template while an empty page is selected', () => {
     expect(s().doc.frames).toHaveLength(2);
   });
 });
+
+describe('template names', () => {
+  it('have no "Category:" prefix, and pages made from them are named uniquely', async () => {
+    const { OFFICIAL_TEMPLATES, instantiateOfficial } = await import('../src/templates');
+    expect(OFFICIAL_TEMPLATES.filter((t) => /^[A-Za-z ]+: /.test(t.name))).toEqual([]);
+    const { createDoc, useStore } = await import('../src/store/store');
+    const s = () => useStore.getState();
+    useStore.setState({ doc: createDoc(), past: [], future: [] });
+    s().addComponent(s().doc.frames[0]!.id, 'heading', 'h1');
+    const def = OFFICIAL_TEMPLATES[0]!;
+    s().addFrameFromTemplate(instantiateOfficial(def));
+    s().addFrameFromTemplate(instantiateOfficial(def));
+    const names = s().doc.frames.map((f) => f.name);
+    expect(new Set(names).size).toBe(names.length);
+  });
+});

@@ -462,3 +462,7 @@ Not-verified October findings:
 - TASK-A-13 (real, fixed): page Properties has "Duplicate as" with the kit's devices.
 - TASK-B-11, TRUST-08 (real, fixed): a failed import in the dialog shows its reason inside the dialog.
 - TRUST-06 (partly real, fixed): My mockups already showed thumbnails, time and a count; the count now reads "pages".
+
+### Template names without a category prefix
+
+NSW and SharePoint template names no longer start with "Homepage:", "Content:" and so on (the group headings already say it): "Featured list", "Article", "Work dashboard". A page made from a template gets a unique name ("Featured list 2") when one with that name exists.

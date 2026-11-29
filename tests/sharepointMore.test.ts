@@ -147,10 +147,10 @@ describe('quick chart', () => {
 describe('SharePoint templates', () => {
   it('are the seven in the brief, in two groups', () => {
     expect(SP_TEMPLATES.map((t) => t.name)).toEqual([
-      'Communication site: Topic',
-      'Communication site: Showcase',
-      'Communication site: Blank',
-      'Team site: Home page',
+      'Topic',
+      'Showcase',
+      'Blank',
+      'Team site home page',
       'Intranet home page',
       'News article',
       'Department landing page',

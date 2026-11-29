@@ -27,7 +27,7 @@ const T = (
 export const SP_TEMPLATES: TemplateDef[] = [
   T(
     'sp-topic',
-    'Communication site: Topic',
+    'Topic',
     'Home pages',
     'A topic home page: hero tiles, news, events, quick links and key documents.',
     () =>
@@ -58,7 +58,7 @@ export const SP_TEMPLATES: TemplateDef[] = [
   ),
   T(
     'sp-showcase',
-    'Communication site: Showcase',
+    'Showcase',
     'Home pages',
     'A picture-led page: a large image, short text, a gallery and a call to action.',
     () =>
@@ -89,7 +89,7 @@ export const SP_TEMPLATES: TemplateDef[] = [
   ),
   T(
     'sp-blank',
-    'Communication site: Blank',
+    'Blank',
     'Home pages',
     'A clean start: the site header and one empty section.',
     () =>
@@ -100,7 +100,7 @@ export const SP_TEMPLATES: TemplateDef[] = [
   ),
   T(
     'sp-team-home',
-    'Team site: Home page',
+    'Team site home page',
     'Home pages',
     'A team site: news, quick links, recent documents, site activity and a calendar.',
     () =>

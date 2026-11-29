@@ -113,7 +113,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Homepage
   {
     id: 'homepage-featured-list',
-    name: 'Homepage: featured list',
+    name: 'Featured list',
     group: 'Homepage',
     description: 'Hero banner, a featured list of cards and links to popular services.',
     device: 'desktop',
@@ -164,7 +164,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'homepage-hero-banner',
-    name: 'Homepage: hero banner',
+    name: 'Hero banner',
     group: 'Homepage',
     description: 'A wide hero banner leading into content blocks and a call to action.',
     device: 'desktop',
@@ -227,7 +227,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'homepage-hero-search',
-    name: 'Homepage: hero search',
+    name: 'Hero search',
     group: 'Homepage',
     description: 'A search-led homepage: hero search, popular topics and recent updates.',
     device: 'desktop',
@@ -262,7 +262,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Content
   {
     id: 'content-article',
-    name: 'Content: article',
+    name: 'Article',
     group: 'Content',
     description:
       'A standard article page with breadcrumbs, an in-page menu and a related links list.',
@@ -319,7 +319,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'content-easy-read',
-    name: 'Content: Easy Read',
+    name: 'Easy Read',
     group: 'Content',
     description:
       'Short sentences, one idea per block and an image for each. Built from content blocks.',
@@ -366,7 +366,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'content-filters',
-    name: 'Content: filters',
+    name: 'Filters',
     group: 'Content',
     description: 'A content listing with a filter panel beside the results.',
     device: 'desktop',
@@ -393,7 +393,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'content-form',
-    name: 'Content: form',
+    name: 'Form',
     group: 'Content',
     description: 'A form page with progress, grouped fields and a submit button.',
     device: 'desktop',
@@ -435,7 +435,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'content-header-links',
-    name: 'Content: header links',
+    name: 'Header links',
     group: 'Content',
     description: 'A content page whose header carries utility links, with tabs for the body.',
     device: 'desktop',
@@ -475,7 +475,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'content-side-navigation',
-    name: 'Content: side navigation',
+    name: 'Side navigation',
     group: 'Content',
     description: 'A section page with side navigation, content and a summary of related items.',
     device: 'desktop',
@@ -512,7 +512,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Search
   {
     id: 'search-filters',
-    name: 'Search: filters',
+    name: 'Filters',
     group: 'Search',
     description: 'Search results with a filter panel, a results bar and pagination.',
     device: 'desktop',
@@ -539,7 +539,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'search-no-results',
-    name: 'Search: no results',
+    name: 'No results',
     group: 'Search',
     description: 'What people see when a search finds nothing, with ways to try again.',
     device: 'desktop',
@@ -572,7 +572,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'search-simple',
-    name: 'Search: simple',
+    name: 'Simple',
     group: 'Search',
     description: 'A simple results list with a search box and pagination.',
     device: 'desktop',
@@ -594,7 +594,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Maps
   {
     id: 'maps-equal-value-filters',
-    name: 'Maps: equal value filters',
+    name: 'Equal value filters',
     group: 'Maps',
     description: 'A map with a set of filters of equal weight, and a list of locations.',
     device: 'desktop',
@@ -626,7 +626,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'maps-location-only',
-    name: 'Maps: location based only',
+    name: 'Location based only',
     group: 'Maps',
     description: 'A search by location, a map and the nearest results.',
     device: 'desktop',
@@ -655,7 +655,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'maps-location-primary',
-    name: 'Maps: location primary with sub filters',
+    name: 'Location primary with sub filters',
     group: 'Maps',
     description: 'Location is the main search, with secondary filters beneath it.',
     device: 'desktop',
@@ -691,7 +691,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Theming
   {
     id: 'theming-content-only',
-    name: 'Theming: content only',
+    name: 'Content only',
     group: 'Theming',
     description: 'Shows content sections in different NSW colour themes, without page chrome.',
     device: 'desktop',
@@ -730,7 +730,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'theming-full-page',
-    name: 'Theming: full page',
+    name: 'Full page',
     group: 'Theming',
     description: 'A full page in a dark theme: masthead, header, hero, content and footer.',
     device: 'desktop',
@@ -763,7 +763,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'theming-partial',
-    name: 'Theming: partial',
+    name: 'Partial',
     group: 'Theming',
     description: 'One themed band in an otherwise standard page.',
     device: 'desktop',
@@ -785,7 +785,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Landing pages
   {
     id: 'landing-events',
-    name: 'Landing page: events',
+    name: 'Events',
     group: 'Landing pages',
     description: 'An events landing page: hero, upcoming events and a call to action.',
     device: 'desktop',
@@ -814,7 +814,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'landing-featured-list',
-    name: 'Landing page: featured list',
+    name: 'Featured list',
     group: 'Landing pages',
     description: 'A landing page built around a featured list of services.',
     device: 'desktop',
@@ -854,7 +854,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   },
   {
     id: 'landing-hero-banner',
-    name: 'Landing page: hero banner',
+    name: 'Hero banner',
     group: 'Landing pages',
     description: 'A campaign landing page with a dark hero, steps and a closing call to action.',
     device: 'desktop',
@@ -890,7 +890,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Application
   {
     id: 'application-work-dashboard',
-    name: 'Application: work dashboard',
+    name: 'Work dashboard',
     group: 'Application',
     description:
       'A signed-in work overview in the style of a government case-management system: tasks, recent documents, favourites and an upcoming-meetings calendar. Not an official NSW template.',
@@ -1002,7 +1002,7 @@ export const NSW_TEMPLATE_DEFS: NswTemplateDef[] = [
   // ---- Kitchen sink
   {
     id: 'kitchen-sink-sticky',
-    name: 'Test page: sticky elements',
+    name: 'Sticky elements',
     group: 'Test pages',
     description:
       'A busy page with alerts and the elements that stick to the screen (shown static here).',

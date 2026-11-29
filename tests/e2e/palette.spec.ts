@@ -62,7 +62,7 @@ test('jumps to a frame, finds templates and comments, and says when nothing matc
 }) => {
   await page.keyboard.press('Control+k');
   await page.getByLabel('Search commands').fill('work dashboard');
-  await expect(palette(page).getByRole('option').first()).toContainText('work dashboard');
+  await expect(palette(page).getByRole('option').first()).toContainText(/work dashboard/i);
   await page.getByLabel('Search commands').fill('go to home');
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('frame-Home').locator('.frame__name')).toBeVisible();

@@ -81,7 +81,7 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 
 **Canvas (M11)** 65. Zoom to 100%, add three desktop pages: each slides into view. Drag a library tile to the bottom edge of the canvas and hold: the canvas scrolls. Hover a spot and press Ctrl/⌘ + : it zooms around that spot. Zoom far out: page names shorten, never overlap. Present, click inside the page, press Esc: it closes.
 
-**Kits (M12)** 66. Templates → NSW → Application: work dashboard: each group heading has clear space above it. Select a paragraph below a heading in an NSW page: Properties has "Space above" (try Large, then Auto). Simple → Landing page: the last button is centred under its heading. Simple page: the "Accent colour on this page" swatches appear only after ticking "Use a different accent".
+**Kits (M12)** 66. Templates → NSW → Work dashboard: each group heading has clear space above it. Select a paragraph below a heading in an NSW page: Properties has "Space above" (try Large, then Auto). Simple → Landing page: the last button is centred under its heading. Simple page: the "Accent colour on this page" swatches appear only after ticking "Use a different accent".
 
 **Panel fit (N1)** 67. Add a Callout (NSW): Properties shows Space above as a drop-down, Duplicate and Copy HTML side by side, and a full-width "Delete callout". Nothing is cut off at 1024 wide. Dark looks: the image drop hint and the "Fold · 900px" label are readable.
 

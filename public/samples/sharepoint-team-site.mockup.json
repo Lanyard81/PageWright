@@ -19,7 +19,7 @@
   "frames": [
    {
     "id": "f_sharepoint-team-site_1",
-    "name": "Communication site: Topic",
+    "name": "Topic",
     "kitId": "sharepoint",
     "device": "desktop",
     "width": 1440,
@@ -40,7 +40,7 @@
    },
    {
     "id": "f_sharepoint-team-site_2",
-    "name": "Team site: Home page",
+    "name": "Team site home page",
     "kitId": "sharepoint",
     "device": "desktop",
     "width": 1440,
