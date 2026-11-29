@@ -32,16 +32,21 @@ export function Toolbar() {
   const handTool = useStore((s) => s.handTool);
   const commentTool = useStore((s) => s.commentTool);
   const panels = useStore((s) => s.panels);
+  // While the mockup is one empty page, "Choose a template" is the main step, so Add page is quieter.
+  const soleEmpty = useStore(
+    (s) => s.doc.frames.length === 1 && s.doc.frames[0]!.root.length === 0,
+  );
   const s = useStore;
 
   const items: OverflowItem[] = [
     {
       key: 'add',
-      priority: 11,
+      priority: narrow ? 13 : 11,
       label: 'Add page',
       node: (
         <Menu
           icon={<Icon name="plus" />}
+          plain={soleEmpty}
           label="Add page"
           header={
             <>

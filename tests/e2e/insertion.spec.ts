@@ -48,6 +48,7 @@ test('three stacked cards go side by side with one click', async ({ page }) => {
   const ys = async () =>
     cards.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(new Set(await ys()).size).toBe(3);
+  await page.getByRole('button', { name: 'Zoom to fit' }).click();
   // Select the first card, then ask for three across.
   await cards.first().click();
   await openSection(page, 'Side by side');

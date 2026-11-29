@@ -100,6 +100,7 @@ test('build notes: copy from the frame menu or the panel, or download a Markdown
     .click();
 
   // The SharePoint frame's menu has the build notes and not the NSW page parts.
+  await page.getByRole('button', { name: 'Zoom to fit' }).click();
   await frameLabel(page, 'Desktop 2').click({ button: 'right' });
   await expect(page.getByRole('menuitem', { name: 'Add masthead + header' })).toHaveCount(0);
   await page.getByRole('menuitem', { name: 'Copy as SharePoint build notes' }).click();

@@ -65,6 +65,7 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
     (s) => (s.doc.startFrameId ?? s.doc.frames[0]?.id) === frame.id && s.doc.frames.length > 1,
   );
   const screenHeight = DEVICES[frame.device].screenHeight;
+  const [emptyTop, setEmptyTop] = useState(0);
 
   useEffect(() => {
     registerFrameElement(frame.id, iframeRef.current);
@@ -107,6 +108,18 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
     };
     const measure = () => {
       sizeBoard();
+      // An empty page's prompt goes below the kit's page furniture (a site header), not over it.
+      setEmptyTop(
+        frame.root.length === 0
+          ? Math.round(
+              [...root.children].reduce(
+                (m, c) =>
+                  Math.max(m, (c as HTMLElement).offsetTop + (c as HTMLElement).offsetHeight),
+                0,
+              ),
+            )
+          : 0,
+      );
       store.getState().setFrameHeight(frame.id, Math.max(screenHeight, root.offsetHeight));
     };
     measure();
@@ -114,7 +127,18 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
     ro.observe(root);
     board?.querySelectorAll('[data-free]').forEach((el) => ro.observe(el));
     return () => ro.disconnect();
-  }, [ready, html, mode, fitTargets, frame.id, frame.width, screenHeight, store, kit]);
+  }, [
+    ready,
+    html,
+    mode,
+    fitTargets,
+    frame.id,
+    frame.root.length,
+    frame.width,
+    screenHeight,
+    store,
+    kit,
+  ]);
 
   // While placing a comment the pointer is a crosshair, inside the frame too.
   const commentTool = useStore((s) => s.commentTool);
@@ -305,7 +329,7 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
           </div>
         )}
         {frame.root.length === 0 && ready && (
-          <div className="frame__empty">
+          <div className="frame__empty" style={{ top: emptyTop }}>
             <strong>Start your page</strong>
             <span>
               Click a component in the library, or drag one here. Or begin from something

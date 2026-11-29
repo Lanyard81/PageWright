@@ -26,7 +26,12 @@ interface Step {
   target: string;
   side: 'right' | 'left' | 'below';
   /** The tour moves on by itself when this becomes true (the person did what the tip says). */
-  done?: (s: ReturnType<typeof useStore.getState>) => boolean;
+  done?: (s: ReturnType<typeof useStore.getState>, atStart: string | null) => boolean;
+  /**
+   * A fresh action is needed: `atStart` is what the store looked like when the tip appeared, and the
+   * tip only moves on when something new happens (so an earlier action never skips it).
+   */
+  fresh?: (s: ReturnType<typeof useStore.getState>) => string | null;
 }
 
 const STEPS: Step[] = [
@@ -42,7 +47,8 @@ const STEPS: Step[] = [
     body: 'Click anything on the page and its options appear here. Double-click text to type straight into it.',
     target: '#properties-panel',
     side: 'left',
-    done: (s) => s.selectedNodeId !== null,
+    fresh: (s) => String(s.selectCount),
+    done: (s, atStart) => s.selectedNodeId !== null && String(s.selectCount) !== atStart,
   },
   {
     title: 'Move things around',
@@ -106,11 +112,26 @@ export function Tour() {
           : current.side === 'left'
             ? r.left - w - 12
             : r.left;
-      const top = current.side === 'below' ? r.bottom + 12 : r.top + 12;
-      setPos({
-        left: Math.max(8, Math.min(left, window.innerWidth - w - 8)),
-        top: Math.max(8, Math.min(top, window.innerHeight - h - 8)),
-      });
+      const clampX = (x: number) => Math.max(8, Math.min(x, window.innerWidth - w - 8));
+      const clampY = (y: number) => Math.max(8, Math.min(y, window.innerHeight - h - 8));
+      // Try the top, middle and bottom beside the target and keep the spot that covers the least of
+      // the page's name, the selected item, link tags and the empty-page prompt.
+      const avoid = [
+        ...document.querySelectorAll('.frame__label, .ov-select, .link-badge, .frame__empty'),
+      ].map((n) => n.getBoundingClientRect());
+      const overlap = (x: number, y: number) =>
+        avoid.reduce((sum, a) => {
+          const dx = Math.min(x + w, a.right) - Math.max(x, a.left);
+          const dy = Math.min(y + h, a.bottom) - Math.max(y, a.top);
+          return dx > 0 && dy > 0 ? sum + dx * dy : sum;
+        }, 0);
+      const tops =
+        current.side === 'below'
+          ? [r.bottom + 12]
+          : [r.top + 12, (r.top + r.bottom - h) / 2, r.bottom - h - 12];
+      const x = clampX(left);
+      const y = tops.map(clampY).sort((a, b) => overlap(x, a) - overlap(x, b))[0]!;
+      setPos({ left: x, top: y });
     };
     place();
     window.addEventListener('resize', place);
@@ -125,13 +146,17 @@ export function Tour() {
   // Move on when the person does what the tip says.
   useEffect(() => {
     if (!open || !current.done) return;
+    const atStart = current.fresh ? current.fresh(useStore.getState()) : null;
+    const index = step;
     const check = (s: ReturnType<typeof useStore.getState>) => {
-      if (current.done!(s)) setStep((n) => Math.min(n + 1, STEPS.length - 1));
+      // One step per action: a second store update from the same action must not skip the next tip.
+      if (current.done!(s, atStart))
+        setStep((n) => (n === index ? Math.min(n + 1, STEPS.length - 1) : n));
     };
     // Only when it becomes true after the tip appears, not when it already was.
-    if (current.done(useStore.getState())) return;
+    if (current.done(useStore.getState(), atStart)) return;
     return useStore.subscribe(check);
-  }, [open, current]);
+  }, [open, current, step]);
 
   if (!open) return null;
 

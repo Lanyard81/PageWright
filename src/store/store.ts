@@ -235,6 +235,8 @@ interface State {
   showLinks: boolean;
   /** The view to go back to when Preview ends (Preview zooms to the page). UI only. */
   previewReturn: { view: View; autoFit: boolean } | null;
+  /** How many times an item has been selected, so the tour can tell a fresh click from an old selection. UI only. */
+  selectCount: number;
   /** Counts up each time the tour is asked for again (Help → Replay the tour). UI-only. */
   tourRequest: number;
   /** The hand tool is switched on (the toolbar button or H): dragging pans until it is switched off. */
@@ -701,6 +703,7 @@ export const useStore = create<Store>((set, get) => ({
   showStructure: readShowStructure(),
   showLinks: readShowLinks(),
   previewReturn: null,
+  selectCount: 0,
   fitted: false,
   renameRequest: null,
 
@@ -740,7 +743,12 @@ export const useStore = create<Store>((set, get) => ({
       return { mode, prototype: null };
     }),
   selectFrame: (id) => set({ selectedFrameId: id, selectedNodeId: null }),
-  selectNode: (frameId, nodeId) => set({ selectedFrameId: frameId, selectedNodeId: nodeId }),
+  selectNode: (frameId, nodeId) =>
+    set((s) => ({
+      selectedFrameId: frameId,
+      selectedNodeId: nodeId,
+      selectCount: s.selectCount + 1,
+    })),
   selectParent: () =>
     set((s) => {
       if (s.selectedNodeId) {
@@ -1106,7 +1114,17 @@ export const useStore = create<Store>((set, get) => ({
       })),
     );
     if (!bounds) return;
-    get().setView(fitView(bounds, viewport.width, viewport.height));
+    let view = fitView(bounds, viewport.width, viewport.height);
+    // A single empty page is read at a usable size even in a small window: never below 50%, centred.
+    const only =
+      doc.frames.length === 1 && doc.frames[0]!.root.length === 0 ? doc.frames[0]! : null;
+    if (only && view.zoom < 0.5 && viewport.width > 0)
+      view = {
+        zoom: 0.5,
+        x: (viewport.width - only.width * 0.5) / 2 - only.x * 0.5,
+        y: 40 - (only.y - 28) * 0.5,
+      };
+    get().setView(view);
     set({ autoFit: true });
   },
 

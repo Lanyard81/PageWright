@@ -26,6 +26,31 @@ function place(el: HTMLElement | null, rect: DOMRect | null) {
   el.style.height = `${rect.height}px`;
 }
 
+/** Pan the canvas just far enough that a box inside a frame is on screen (its top, if it is taller than the window). */
+function revealRect(frameId: string, rect: DOMRect): void {
+  const iframe = getFrameElement(frameId);
+  const canvas = document.getElementById('canvas');
+  if (!iframe || !canvas || !iframe.offsetWidth) return;
+  const ir = iframe.getBoundingClientRect();
+  const k = ir.width / iframe.offsetWidth;
+  const vp = canvas.getBoundingClientRect();
+  const margin = 48;
+  const top = ir.top + rect.top * k;
+  const bottom = ir.top + rect.bottom * k;
+  const left = ir.left + rect.left * k;
+  const right = ir.left + rect.right * k;
+  let dy = 0;
+  if (top < vp.top + margin || bottom - top > vp.height - margin * 2) dy = vp.top + margin - top;
+  else if (bottom > vp.bottom - margin) dy = vp.bottom - margin - bottom;
+  let dx = 0;
+  if (left < vp.left + margin) dx = vp.left + margin - left;
+  else if (right > vp.right - margin && right - left <= vp.width - margin * 2)
+    dx = vp.right - margin - right;
+  if (!dx && !dy) return;
+  const s = useStore.getState();
+  s.setView({ ...s.doc.view, x: s.doc.view.x + dx, y: s.doc.view.y + dy });
+}
+
 /**
  * Editor chrome drawn over a frame: hover outline, selection box with a drag handle, and the
  * drop indicator. It lives in the editor document, not inside the frame, so it can never change
@@ -34,6 +59,7 @@ function place(el: HTMLElement | null, rect: DOMRect | null) {
 export function FrameOverlay({ frameId, layoutKey }: Props) {
   const hoverRef = useRef<HTMLDivElement>(null);
   const selectRef = useRef<HTMLDivElement>(null);
+  const lastRevealed = useRef<string | null>(null);
   const mode = useStore((s) => s.mode);
   const selectedId = useStore((s) => (s.selectedFrameId === frameId ? s.selectedNodeId : null));
   const hoverId = useStore((s) => (s.hover?.frameId === frameId ? s.hover.nodeId : null));
@@ -67,6 +93,11 @@ export function FrameOverlay({ frameId, layoutKey }: Props) {
       if (selectRef.current)
         selectRef.current.dataset.tag =
           rect && rect.top * useStore.getState().doc.view.zoom < 28 ? 'inside' : 'above';
+      // A newly selected item that is off screen (added by a click, found in Layers, stepped to by
+      // keyboard) slides into view; the zoom stays as it is.
+      if (rect && selectedId && lastRevealed.current !== selectedId && !dragging)
+        revealRect(frameId, rect);
+      lastRevealed.current = selectedId;
       const showHover = edit && !dragging && hoverId && hoverId !== selectedId;
       place(hoverRef.current, showHover && idoc ? nodeRect(idoc, hoverId) : null);
     });

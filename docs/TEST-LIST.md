@@ -90,3 +90,5 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 **Prototype links (N3)** 69. Open the Licence renewal sample: each linking item shows "→ page". Click one: Properties jumps to Go to page and the target page is outlined. Switch to Preview: tags vanish. Settings → Show prototype links turns them off.
 
 **Preview (N4)** 70. Press Preview: a blue outline, a "Previewing" chip, the page fills the width, the library is greyed. Esc returns to where you were. Open a sample: the toast never covers the zoom buttons.
+
+**Small windows (N5)** 71. Browser zoom 200% on a laptop: the empty page is readable and the bar has Add page and the panel buttons. At phone width the page does not scroll sideways. Add six cards to a phone page: the newest is always in view. Run the tour: tips stay clear of the page name.

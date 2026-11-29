@@ -80,6 +80,7 @@ test('Convert to NSW from a SharePoint frame', async ({ page }) => {
     .getByRole('button', { name: 'Column', exact: true })
     .click();
 
+  await page.getByRole('button', { name: 'Zoom to fit' }).click();
   await label(page, 'Desktop 2').click({ button: 'right' });
   await page.getByRole('menuitem', { name: 'Convert to NSW' }).click();
   const summary = page.getByRole('dialog', { name: 'Page converted' });

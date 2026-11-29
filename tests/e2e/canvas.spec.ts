@@ -126,6 +126,7 @@ test('fold line appears when content is taller than the screen', async ({ page }
     ['steps', 'Default'],
   ])
     await addFromLibrary(page, id!, v!);
+  await page.getByRole('button', { name: 'Zoom to fit' }).click();
   await page.locator('.frame__name').first().click();
   await page.getByLabel('Width').fill('240');
   await page.getByLabel('Width').blur();

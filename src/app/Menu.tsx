@@ -80,6 +80,7 @@ export function Menu({
         ref={button}
         className={`btn${plain ? '' : ' btn--primary'}`}
         aria-haspopup="menu"
+        aria-label={icon && typeof label === 'string' ? label : undefined}
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         onClick={(e) => {
@@ -95,7 +96,7 @@ export function Menu({
         }}
       >
         {icon && <span aria-hidden>{icon}</span>}
-        {label}
+        <span className={icon ? 'menu__label' : undefined}>{label}</span>
       </button>
       {open && (
         <div className="menu__list" id={id}>

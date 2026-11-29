@@ -2802,7 +2802,7 @@ summary.prop-section__title,
 
 /* Toasts sit above the zoom cluster and hint bar, inside the canvas column (never over the panels). */
 .toast-region {
-  bottom: calc(var(--ed-target) + 3 * var(--ed-space-4));
+  bottom: calc(var(--ed-target) + 5 * var(--ed-space-4));
   left: calc(var(--left-w, 0px) + var(--ed-space-4));
   right: calc(var(--right-w, 0px) + var(--ed-space-4));
 }
@@ -2811,4 +2811,60 @@ summary.prop-section__title,
     left: var(--ed-space-4);
     right: var(--ed-space-4);
   }
+}
+
+/* Small windows: the bar keeps Add page and the panel buttons as icons, and gives up the wordmark. */
+@media (max-width: 899px) {
+  .toolbar .menu__label {
+    display: none;
+  }
+}
+@media (max-width: 719px) {
+  .toolbar__title {
+    display: none;
+  }
+}
+@media (max-width: 719px) {
+  .toolbar .docname {
+    display: none;
+  }
+  .toolbar {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .toolbar__group {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+}
+
+@media (max-width: 719px) {
+  .toolbar {
+    gap: var(--ed-space-1);
+    padding-left: var(--ed-space-2);
+    padding-right: var(--ed-space-2);
+  }
+  .toolbar .btn {
+    padding: 0 var(--ed-space-2);
+  }
+  .toolbar .panel-toggle {
+    padding: 0 6px;
+  }
+  .toolbar .overflow {
+    gap: var(--ed-space-1);
+  }
+}
+
+/* Narrow panels: the kit switch wraps instead of cutting a name, and the hint stays clear of the zoom cluster. */
+.kit-switcher {
+  flex-wrap: wrap;
+}
+.kit-switcher button {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 var(--ed-space-2);
+}
+.canvas-hint {
+  max-width: calc(100% - 320px);
+  white-space: normal;
 }

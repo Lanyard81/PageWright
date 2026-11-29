@@ -41,3 +41,30 @@ test('the tour does not get in the way of building', async ({ page }) => {
     1,
   );
 });
+
+test('adding an item shows tip 2 (not 3), and tips stay off the page name and the new item', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const tour = page.getByRole('dialog');
+  await expect(tour).toContainText('Tip 1 of 4');
+  await page
+    .getByTestId('component-heading')
+    .getByRole('button', { name: 'Heading 1', exact: true })
+    .click();
+  await expect(tour).toContainText('Tip 2 of 4');
+  const clear = async () => {
+    const t = (await tour.boundingBox())!;
+    for (const sel of ['.frame__label', '.ov-select']) {
+      const b = await page.locator(sel).first().boundingBox();
+      if (!b) continue;
+      const hit =
+        t.x < b.x + b.width && t.x + t.width > b.x && t.y < b.y + b.height && t.y + t.height > b.y;
+      expect(hit, `${sel} is covered by the tip`).toBe(false);
+    }
+  };
+  await clear();
+  await page.frameLocator('iframe[title="Home"]').locator('h1').click();
+  await expect(tour).toContainText('Tip 3 of 4');
+  await clear();
+});

@@ -425,3 +425,14 @@ Brief: `docs/SHAREPOINT-PROMPT.md`. Reference: `docs/SHAREPOINT-OOB.md`. The bri
 
 - NEW-07, NAV-02, COPY-11, TASK-B-04: Preview gives the canvas an accent outline and a "Previewing · Esc to edit" chip; the Library is inert and dimmed with a one-line note; entering Preview zooms to the selected (or start) page at fit-to-width and leaving restores the previous view (UI state, not history); Esc returns to Edit. The Preview and Present tooltips each say how they differ.
 - NEW-11, VIS-15, TASK-B-21: toasts sit above the zoom cluster and hint bar and inside the canvas column; geometry tests at 900, 1024, 1280, 1440 and 1920.
+
+### N5: First run, zoom and small windows (done)
+
+- PERF-04, A11Y-08: a single empty page opens at fit-to-width but never below 50% (centred), so "Start your page" stays readable at 200% browser zoom. Under 900px the bar keeps Add page, Library panel and Properties panel as icon buttons with accessible names; the wordmark and page name give way first.
+- A11Y-07: no sideways page scroll at 320 CSS px and up.
+- NEW-05, ONB-02, ONB-03, TASK-A-14: each tour tip chooses the spot beside its target that covers least of the page name, the selected item, link tags and the empty-page prompt; tips advance one step per action, and tip 2 waits for a fresh selection instead of being skipped when adding an item already selected it.
+- NEW-06: a newly selected item that is off screen (added, found in Layers, stepped to by keyboard) slides into view without changing the zoom.
+- ONB-05: Add page is the quiet button while the mockup is one empty page.
+- NEW-10: the kit switch wraps instead of cutting "Simple", the hint bar clears the zoom cluster, and tests check for cut-off text at 1024, 1100 and 1280.
+- NEW-08: the empty-page prompt sits below a kit's page furniture (SharePoint header).
+- Toasts now sit higher (clear of a two-line hint). Several older tests that clicked a page label after adding many items now press Zoom to fit first, since the canvas scrolls to the new item.
