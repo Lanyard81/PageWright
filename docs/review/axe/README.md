@@ -43,3 +43,14 @@ One JSON file per screen (violations and incomplete checks), run with axe-core a
 | tab-templates-dark | 5 | 3 | aria-required-parent (critical×4), color-contrast (serious×1), landmark-one-main (moderate×1), page-has-heading-one (moderate×1), region (moderate×6) |
 | tab-templates-light | 5 | 3 | aria-required-parent (critical×4), color-contrast (serious×1), landmark-one-main (moderate×1), page-has-heading-one (moderate×1), region (moderate×6) |
 | tour-dark | 3 | 3 | aria-required-parent (critical×4), color-contrast (serious×2), region (moderate×6) |
+
+## Re-run, 29 November 2026 (after N1 to N6)
+
+axe-core runs inside the Playwright suite (`tests/e2e`), so this check is repeated on every push rather than saved as JSON:
+
+- `contrast.spec.ts`: colour contrast with a page selected and Layers open, in all four looks (Glass or Flat, Dark or Light).
+- `axescreens.spec.ts`: the Licence renewal sample with the hero selected, and Properties scrolled to Images, in all four looks.
+- `lefttabs.spec.ts`: critical and serious violations with each of the four left tabs active, at 1024, 1280 and 1440 wide.
+- `keyboard.spec.ts`: critical and serious violations on 14 app screens (menus, dialogs, panels).
+
+Result: no critical or serious violations in any of them. The suite was also run three times with `--workers=4`: 299 of 299 passed each time.
