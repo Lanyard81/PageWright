@@ -414,3 +414,9 @@ Brief: `docs/SHAREPOINT-PROMPT.md`. Reference: `docs/SHAREPOINT-OOB.md`. The bri
 
 - NEW-01, NAV-04, PERF-10, A11Y-03: Library, Templates, Layers and Comments always show as a single flat tab list (icon and name; icon only, with the name as accessible label and tooltip, when the panel is under 340px). The tab overflow and its nested tablist are gone, so the critical `aria-required-children` finding cannot occur. Arrow keys, Home, End and the single Tab stop are kept.
 - Tests: at 1024, 1280 and 1440, all four tabs are visible, inside the panel, and axe shows no critical or serious problems with each tab active (`lefttabs.spec.ts`).
+
+### N3: Prototype links you can see (done)
+
+- TASK-B-01: in Edit mode every item with a "Go to page" link carries a tag naming its page ("→ Apply"), drawn as an editor overlay over the frame (`canvas/LinkBadges.tsx`), so it is never in the page's markup, Preview, Present, PNG, PDF, HTML, the viewer or template thumbnails. The tag shortens with an ellipsis at low zoom, selecting a linked item outlines its target page with a dashed line, and a click on a tag selects the item, opens Properties if it was closed and focuses "Go to page".
+- Settings → "Show prototype links" (on by default, remembered in the browser) and a palette command.
+- A page's Prototype links group lists every link on it (item → page); each row selects the item.

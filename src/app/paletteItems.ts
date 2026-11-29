@@ -92,6 +92,13 @@ export function buildPaletteItems(): PaletteItem[] {
     'Alt 2',
     'properties sidebar',
   );
+  act(
+    'links',
+    s.showLinks ? 'Hide prototype links' : 'Show prototype links',
+    () => useStore.getState().setShowLinks(!useStore.getState().showLinks),
+    undefined,
+    'tags badges go to page click through arrows',
+  );
   act('edit', 'Edit mode', () => useStore.getState().setMode('edit'));
   act(
     'select-next',

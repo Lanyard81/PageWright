@@ -7,6 +7,7 @@ import { DEVICES, type Frame as FrameModel } from '../store/types';
 import { getKit } from '../kits';
 import { CommentPins } from './CommentPins';
 import { FrameOverlay } from './FrameOverlay';
+import { LinkBadges } from './LinkBadges';
 import { attachFrameInput } from './input';
 import { ReferenceLayer } from './ReferenceLayer';
 import { registerFrameElement } from './registry';
@@ -53,6 +54,11 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
   const selected = useStore((s) => s.selectedFrameId === frame.id);
   const interactive = useStore((s) => !s.panning && s.drag === null);
   const mode = useStore((s) => s.mode);
+  const showLinks = useStore((s) => s.showLinks);
+  // The selected item links here: outline this page so the destination is easy to find.
+  const linkTarget = useStore(
+    (s) => !!s.selectedNodeId && s.doc.nodes[s.selectedNodeId]?.props?.goto === frame.id,
+  );
   const store = useStore;
   const kit = getKit(frame.kitId);
   const startFrame = useStore(
@@ -177,7 +183,7 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
 
   return (
     <div
-      className={`frame${selected ? ' frame--selected' : ''}`}
+      className={`frame${selected ? ' frame--selected' : ''}${linkTarget ? ' frame--link-target' : ''}`}
       style={
         {
           left: frame.x,
@@ -283,6 +289,12 @@ export const Frame = memo(function Frame({ frame, zoom }: Props) {
         />
         {showRef && !behind && <ReferenceLayer frame={frame} />}
         {mode === 'edit' && <CommentPins frameId={frame.id} />}
+        {mode === 'edit' && showLinks && (
+          <LinkBadges
+            frameId={frame.id}
+            layoutKey={`${html.length}:${height}:${frame.width}:${ready}`}
+          />
+        )}
         <FrameOverlay
           frameId={frame.id}
           layoutKey={`${html.length}:${height}:${frame.width}:${ready}`}

@@ -86,3 +86,5 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 **Panel fit (N1)** 67. Add a Callout (NSW): Properties shows Space above as a drop-down, Duplicate and Copy HTML side by side, and a full-width "Delete callout". Nothing is cut off at 1024 wide. Dark looks: the image drop hint and the "Fold · 900px" label are readable.
 
 **Left tabs (N2)** 68. At 1024 and 1280 wide, Library, Templates, Layers and Comments are all on the tab row (icons when narrow). Arrow keys move between them.
+
+**Prototype links (N3)** 69. Open the Licence renewal sample: each linking item shows "→ page". Click one: Properties jumps to Go to page and the target page is outlined. Switch to Preview: tags vanish. Settings → Show prototype links turns them off.

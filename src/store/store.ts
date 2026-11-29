@@ -1,5 +1,10 @@
 import { readDefaultLayout, saveDefaultLayout } from '../lib/layoutDefault';
-import { readShowStructure, saveShowStructure } from '../lib/layoutDefault';
+import {
+  readShowLinks,
+  readShowStructure,
+  saveShowLinks,
+  saveShowStructure,
+} from '../lib/layoutDefault';
 import { create } from 'zustand';
 import { DEFAULT_KIT_ID, getKit } from '../kits';
 import { patchAtPath } from '../lib/settingsPath';
@@ -226,6 +231,8 @@ interface State {
   panning: boolean;
   /** Show containers and grids in the selection path and when stepping out with Esc. Off by default. UI-only. */
   showStructure: boolean;
+  /** Draw "→ Page" tags on linked items while editing. UI only. */
+  showLinks: boolean;
   /** Counts up each time the tour is asked for again (Help → Replay the tour). UI-only. */
   tourRequest: number;
   /** The hand tool is switched on (the toolbar button or H): dragging pans until it is switched off. */
@@ -304,6 +311,7 @@ interface Actions {
   setHandTool: (on: boolean) => void;
   requestTour: () => void;
   setShowStructure: (on: boolean) => void;
+  setShowLinks: (on: boolean) => void;
   markFitted: () => void;
   requestRename: (id: string | null) => void;
 
@@ -689,6 +697,7 @@ export const useStore = create<Store>((set, get) => ({
   handTool: false,
   tourRequest: 0,
   showStructure: readShowStructure(),
+  showLinks: readShowLinks(),
   fitted: false,
   renameRequest: null,
 
@@ -1032,6 +1041,10 @@ export const useStore = create<Store>((set, get) => ({
   setPanning: (panning) => set((s) => ({ panning: panning || s.handTool })),
   setHandTool: (handTool) => set({ handTool, panning: handTool }),
   requestTour: () => set((s) => ({ tourRequest: s.tourRequest + 1 })),
+  setShowLinks: (showLinks) => {
+    saveShowLinks(showLinks);
+    set({ showLinks });
+  },
   setShowStructure: (showStructure) => {
     saveShowStructure(showStructure);
     set({ showStructure });

@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { pageLinks, revealLinkControl } from '../../canvas/LinkBadges';
+import { nodeLabel } from '../../layout/labels';
 import { copyFrameSpec, downloadFrameSpec } from '../../export/pageSpec';
 import { copyBuildNotes, downloadBuildNotes } from '../../export/buildNotes';
 import { getKit } from '../../kits';
@@ -18,6 +20,10 @@ import { SettingsPanel } from './SettingsPanel';
 const NO_VALUES: Record<string, unknown> = {};
 
 export function FrameProps({ frameId }: { frameId: string }) {
+  const pageLinkCount = useStore((s) => {
+    const f = s.doc.frames.find((x) => x.id === frameId);
+    return f ? pageLinks(s.doc.nodes, f.root, new Set(s.doc.frames.map((x) => x.id))).length : 0;
+  });
   const frame = useStore((s) => s.doc.frames.find((f) => f.id === frameId));
   const kitSettings = useStore((s) => s.doc.kitSettings[frame?.kitId ?? '']) ?? NO_VALUES;
   const nodes = useStore((s) => s.doc.nodes);
@@ -122,8 +128,10 @@ export function FrameProps({ frameId }: { frameId: string }) {
       <Section
         title="Prototype links"
         collapsible
+        defaultOpen={pageLinkCount > 0}
         hint="Presenting starts here. Links set to “Go to page” move between pages, with the transition you choose."
       >
+        <PageLinkList frameId={frame.id} />
         <Toggle
           label="Start page"
           checked={(doc.startFrameId ?? doc.frames[0]?.id) === frame.id}
@@ -250,5 +258,34 @@ export function FrameProps({ frameId }: { frameId: string }) {
         </button>
       </div>
     </>
+  );
+}
+
+/** Every link on this page: which item goes to which page. A row selects its item. */
+function PageLinkList({ frameId }: { frameId: string }) {
+  const nodes = useStore((s) => s.doc.nodes);
+  const frames = useStore((s) => s.doc.frames);
+  const frame = frames.find((f) => f.id === frameId);
+  const links = useMemo(
+    () => pageLinks(nodes, frame?.root ?? [], new Set(frames.map((f) => f.id))),
+    [nodes, frame?.root, frames],
+  );
+  if (links.length === 0) return <p className="prop-hint">No links from this page yet.</p>;
+  return (
+    <ul className="link-list" aria-label="Links on this page">
+      {links.map((l) => (
+        <li key={l.nodeId}>
+          <button
+            className="btn link-list__row"
+            onClick={() => {
+              useStore.getState().selectNode(frameId, l.nodeId);
+              revealLinkControl();
+            }}
+          >
+            {nodeLabel(nodes[l.nodeId], frame?.kitId)} → {frames.find((f) => f.id === l.to)?.name}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

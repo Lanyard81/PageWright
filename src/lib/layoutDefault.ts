@@ -18,6 +18,25 @@ export function saveDefaultLayout(layout: DefaultLayout): void {
   }
 }
 
+const LINKS_KEY = 'pagewright.links';
+
+/** Whether to draw a "→ Page" tag on items that link to another page (on by default). */
+export function readShowLinks(): boolean {
+  try {
+    return localStorage.getItem(LINKS_KEY) !== '0';
+  } catch {
+    return true;
+  }
+}
+
+export function saveShowLinks(on: boolean): void {
+  try {
+    localStorage.setItem(LINKS_KEY, on ? '1' : '0');
+  } catch {
+    /* storage blocked: the choice just isn't remembered */
+  }
+}
+
 const STRUCTURE_KEY = 'pagewright.structure';
 
 /** Whether to show containers and grids in the selection path (an "advanced" switch, off by default). */

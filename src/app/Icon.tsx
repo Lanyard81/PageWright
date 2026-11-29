@@ -10,6 +10,7 @@ const PATHS = {
   'chevron-down': 'M3.5 6L8 10.5 12.5 6',
   'arrow-up': 'M8 13V3M3.5 7.5L8 3l4.5 4.5',
   'arrow-down': 'M8 3v10M3.5 8.5L8 13l4.5-4.5',
+  'arrow-right': 'M3 8h10M8.5 3.5L13 8l-4.5 4.5',
   'arrow-left': 'M13 8H3M7.5 3.5L3 8l4.5 4.5',
   'arrows-vertical': 'M8 2v12M4.5 5.5L8 2l3.5 3.5M4.5 10.5L8 14l3.5-3.5',
   play: 'M5 3l8 5-8 5z',

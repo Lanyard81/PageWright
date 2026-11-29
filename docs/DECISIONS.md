@@ -440,3 +440,7 @@ The glass look stays the default; the flat look is an opt-in that changes tokens
 ## 082: Spacing through the kit, not CSS (M12)
 
 Spacing between stacked NSW components uses the design system's own margin helpers, chosen by `Kit.spacing` (options plus an `auto` rule), applied on the component's wrapper in `layout/render.ts`. No NSW CSS is added. Kits without `spacing` (SharePoint, Simple) are untouched; Simple spaces its stack in its own stylesheet.
+
+## 083: Link tags are an overlay, not markup (N3)
+
+Prototype link tags use the same approach as the selection label: a sibling of the frame's iframe in the host document, positioned from the item's measured box. `showLinks` is a UI preference like `showStructure`: not history, not saved with the document, so no schema change.

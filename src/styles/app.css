@@ -2723,3 +2723,51 @@ summary.prop-section__title,
     display: none;
   }
 }
+
+/* Prototype link tags: drawn over a page in the editor, never inside it. */
+.link-badges {
+  z-index: 3;
+}
+.link-badge {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(var(--fw, 400) * 1px / var(--inv-zoom, 1));
+  min-height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ed-on-accent);
+  border-radius: 11px;
+  background: var(--dd-accent-fill);
+  color: var(--ed-on-accent);
+  font: 600 12px/20px var(--ed-font);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: scale(var(--inv-zoom, 1));
+  transform-origin: 100% 0;
+}
+.link-badge__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.frame--link-target .frame__body {
+  outline: 3px dashed var(--ed-accent);
+  outline-offset: 4px;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-1);
+  margin: 0 0 var(--ed-space-3);
+  padding: 0;
+  list-style: none;
+}
+.link-list__row {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+}

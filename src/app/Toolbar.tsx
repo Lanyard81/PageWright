@@ -301,6 +301,7 @@ export function Toolbar() {
               </div>
               <ThemeChoice />
               <LookChoice />
+              <LinksChoice />
               <StructureChoice />
             </>
           }
@@ -455,6 +456,23 @@ function LookChoice() {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** Show or hide the "→ Page" tags on items that link to another page. */
+function LinksChoice() {
+  const on = useStore((s) => s.showLinks);
+  return (
+    <div className="menu__setting">
+      <label className="menu__check">
+        <input
+          type="checkbox"
+          checked={on}
+          onChange={(e) => useStore.getState().setShowLinks(e.target.checked)}
+        />
+        <span>Show prototype links</span>
+      </label>
     </div>
   );
 }
