@@ -167,7 +167,7 @@ export function Toolbar() {
             className={mode === 'edit' ? 'is-active' : ''}
             aria-pressed={mode === 'edit'}
             onClick={() => setMode('edit')}
-            title="Edit: clicks select things"
+            title="Edit: click to select and change things on the page"
           >
             Edit
           </button>
@@ -175,7 +175,7 @@ export function Toolbar() {
             className={mode === 'preview' ? 'is-active' : ''}
             aria-pressed={mode === 'preview'}
             onClick={() => setMode('preview')}
-            title="Preview: components behave live"
+            title="Preview: try tabs, menus and accordions on the canvas, still in the editor (Esc to edit). Present is full screen and follows links between pages."
           >
             Preview
           </button>
@@ -205,7 +205,7 @@ export function Toolbar() {
       node: (
         <button
           className="btn"
-          title="Present full screen, starting from the start page, and follow prototype links"
+          title="Present: full screen from the start page, following links between pages. Preview stays in the editor."
           disabled={!s.getState().doc.frames.length}
           onClick={() => s.getState().playPrototype()}
         >

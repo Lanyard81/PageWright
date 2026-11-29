@@ -2771,3 +2771,44 @@ summary.prop-section__title,
   text-align: left;
   white-space: normal;
 }
+
+/* Preview: the canvas says so, and the library steps aside. */
+.viewport--preview {
+  outline: 3px solid var(--ed-accent);
+  outline-offset: -3px;
+}
+.preview-chip {
+  position: absolute;
+  top: var(--ed-space-3);
+  left: var(--ed-space-3);
+  z-index: 6;
+  padding: 4px var(--ed-space-3);
+  border-radius: 999px;
+  background: var(--dd-accent-fill);
+  color: var(--ed-on-accent);
+  font-weight: 600;
+  pointer-events: none;
+}
+.library--inert .library__scroll,
+.library--inert .chips,
+.library--inert .library__search {
+  opacity: 0.45;
+}
+.library__note {
+  margin: 0;
+  color: var(--ed-text);
+  font-weight: 600;
+}
+
+/* Toasts sit above the zoom cluster and hint bar, inside the canvas column (never over the panels). */
+.toast-region {
+  bottom: calc(var(--ed-target) + 3 * var(--ed-space-4));
+  left: calc(var(--left-w, 0px) + var(--ed-space-4));
+  right: calc(var(--right-w, 0px) + var(--ed-space-4));
+}
+@media (max-width: 899px) {
+  .toast-region {
+    left: var(--ed-space-4);
+    right: var(--ed-space-4);
+  }
+}

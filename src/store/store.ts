@@ -233,6 +233,8 @@ interface State {
   showStructure: boolean;
   /** Draw "→ Page" tags on linked items while editing. UI only. */
   showLinks: boolean;
+  /** The view to go back to when Preview ends (Preview zooms to the page). UI only. */
+  previewReturn: { view: View; autoFit: boolean } | null;
   /** Counts up each time the tour is asked for again (Help → Replay the tour). UI-only. */
   tourRequest: number;
   /** The hand tool is switched on (the toolbar button or H): dragging pans until it is switched off. */
@@ -698,10 +700,45 @@ export const useStore = create<Store>((set, get) => ({
   tourRequest: 0,
   showStructure: readShowStructure(),
   showLinks: readShowLinks(),
+  previewReturn: null,
   fitted: false,
   renameRequest: null,
 
-  setMode: (mode) => set({ mode, prototype: null }),
+  setMode: (mode) =>
+    set((s) => {
+      if (mode === s.mode) return { prototype: null };
+      if (mode === 'preview') {
+        // Show the selected (or start) page at the width of the window, so there is something to try.
+        const f =
+          s.doc.frames.find((x) => x.id === s.selectedFrameId) ??
+          s.doc.frames.find((x) => x.id === s.doc.startFrameId) ??
+          s.doc.frames[0];
+        const keep = { view: s.doc.view, autoFit: s.autoFit };
+        if (!f || s.viewport.width <= 0) return { mode, prototype: null, previewReturn: keep };
+        const zoom = clampZoom(Math.min((s.viewport.width - 64) / f.width, 1.5));
+        const view = {
+          zoom,
+          x: (s.viewport.width - f.width * zoom) / 2 - f.x * zoom,
+          y: 48 - f.y * zoom,
+        };
+        return {
+          mode,
+          prototype: null,
+          previewReturn: keep,
+          autoFit: false,
+          doc: { ...s.doc, view },
+        };
+      }
+      if (s.previewReturn)
+        return {
+          mode,
+          prototype: null,
+          previewReturn: null,
+          autoFit: s.previewReturn.autoFit,
+          doc: { ...s.doc, view: s.previewReturn.view },
+        };
+      return { mode, prototype: null };
+    }),
   selectFrame: (id) => set({ selectedFrameId: id, selectedNodeId: null }),
   selectNode: (frameId, nodeId) => set({ selectedFrameId: frameId, selectedNodeId: nodeId }),
   selectParent: () =>

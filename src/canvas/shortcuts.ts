@@ -140,7 +140,8 @@ export function handleKeyDown(e: KeyboardEvent) {
   ) {
     if (startFirstTextEdit(s.selectedFrameId, s.selectedNodeId)) e.preventDefault();
   } else if (key === 'escape') {
-    s.selectParent();
+    if (s.mode === 'preview') s.setMode('edit');
+    else s.selectParent();
   }
 }
 

@@ -21,6 +21,7 @@ import { describeInsertion } from '../layout/ops';
 type Filter = Category | 'All';
 
 export function Library() {
+  const preview = useStore((s) => s.mode === 'preview');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>('All');
   const { kit, target, mismatch } = useLibraryKit();
@@ -53,7 +54,11 @@ export function Library() {
     .filter((g) => g.items.length > 0 || (g.category === kit.layoutCategory && showLayoutBlocks));
 
   return (
-    <aside className="library" aria-label="Component library">
+    <aside
+      className={`library${preview ? ' library--inert' : ''}`}
+      aria-label="Component library"
+      inert={preview}
+    >
       <div className="library__head">
         <input
           type="search"
@@ -76,6 +81,11 @@ export function Library() {
           ))}
         </div>
         <KitSwitcher />
+        {preview && (
+          <p className="library__note" role="note">
+            Previewing: the library is off. Press Esc to go back to editing.
+          </p>
+        )}
         <p className="library__target">
           {mismatch && target ? (
             <span className="library__warn" role="status">

@@ -420,3 +420,8 @@ Brief: `docs/SHAREPOINT-PROMPT.md`. Reference: `docs/SHAREPOINT-OOB.md`. The bri
 - TASK-B-01: in Edit mode every item with a "Go to page" link carries a tag naming its page ("→ Apply"), drawn as an editor overlay over the frame (`canvas/LinkBadges.tsx`), so it is never in the page's markup, Preview, Present, PNG, PDF, HTML, the viewer or template thumbnails. The tag shortens with an ellipsis at low zoom, selecting a linked item outlines its target page with a dashed line, and a click on a tag selects the item, opens Properties if it was closed and focuses "Go to page".
 - Settings → "Show prototype links" (on by default, remembered in the browser) and a palette command.
 - A page's Prototype links group lists every link on it (item → page); each row selects the item.
+
+### N4: Preview that looks like Preview, and toasts out of the way (done)
+
+- NEW-07, NAV-02, COPY-11, TASK-B-04: Preview gives the canvas an accent outline and a "Previewing · Esc to edit" chip; the Library is inert and dimmed with a one-line note; entering Preview zooms to the selected (or start) page at fit-to-width and leaving restores the previous view (UI state, not history); Esc returns to Edit. The Preview and Present tooltips each say how they differ.
+- NEW-11, VIS-15, TASK-B-21: toasts sit above the zoom cluster and hint bar and inside the canvas column; geometry tests at 900, 1024, 1280, 1440 and 1920.

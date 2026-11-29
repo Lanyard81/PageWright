@@ -88,3 +88,5 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 **Left tabs (N2)** 68. At 1024 and 1280 wide, Library, Templates, Layers and Comments are all on the tab row (icons when narrow). Arrow keys move between them.
 
 **Prototype links (N3)** 69. Open the Licence renewal sample: each linking item shows "→ page". Click one: Properties jumps to Go to page and the target page is outlined. Switch to Preview: tags vanish. Settings → Show prototype links turns them off.
+
+**Preview (N4)** 70. Press Preview: a blue outline, a "Previewing" chip, the page fills the width, the library is greyed. Esc returns to where you were. Open a sample: the toast never covers the zoom buttons.

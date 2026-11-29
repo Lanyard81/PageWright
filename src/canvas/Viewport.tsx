@@ -23,6 +23,7 @@ export function Viewport() {
   const view = useStore((s) => s.doc.view);
   const frames = useStore((s) => s.doc.frames);
   const panning = useStore((s) => s.panning);
+  const mode = useStore((s) => s.mode);
   const fitted = useStore((s) => s.fitted);
   const dragging = useStore((s) => s.drag !== null);
   const droppable = useStore((s) => s.dropTarget !== null || s.templateDrop !== null);
@@ -138,7 +139,7 @@ export function Viewport() {
       id="canvas"
       tabIndex={-1}
       aria-label="Canvas"
-      className={`viewport${panning ? ' viewport--panning' : ''}${dragging ? (droppable ? ' viewport--drop' : ' viewport--nodrop') : ''}`}
+      className={`viewport${mode === 'preview' ? ' viewport--preview' : ''}${panning ? ' viewport--panning' : ''}${dragging ? (droppable ? ' viewport--drop' : ' viewport--nodrop') : ''}`}
       onPointerDown={onPointerDown}
       onPointerMove={(e) => setCanvasPointer({ x: e.clientX, y: e.clientY })}
       onPointerLeave={() => setCanvasPointer(null)}
@@ -170,6 +171,11 @@ export function Viewport() {
         <div className="canvas-empty">
           <h2>Start with a page</h2>
           <p>Add a page from the toolbar (a phone, tablet or desktop), then build inside it.</p>
+        </div>
+      )}
+      {mode === 'preview' && (
+        <div className="preview-chip" role="status">
+          Previewing · Esc to edit
         </div>
       )}
       <Breadcrumb />
