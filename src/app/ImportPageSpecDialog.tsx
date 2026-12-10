@@ -1,6 +1,4 @@
 import { useRef, useState } from 'react';
-import { copyPageSpecInstructions } from '../export/pageSpec';
-import { KITS } from '../kits';
 import { useStore } from '../store/store';
 import { Modal } from './Modal';
 
@@ -65,15 +63,12 @@ function Inner() {
         </p>
       )}
       <p className="modal__text">
-        Don’t have one yet? Copy the instructions, paste them into an AI chat with a screenshot, and
-        paste the answer here:
+        Don’t have one yet? A step-by-step guide shows how to get one from a screenshot:
       </p>
       <div className="prop-actions">
-        {KITS.map((k) => (
-          <button key={k.id} className="btn" onClick={() => void copyPageSpecInstructions(k.id)}>
-            Copy AI instructions ({k.shortLabel})
-          </button>
-        ))}
+        <button className="btn" onClick={() => useStore.getState().setDialog('aiInstructions')}>
+          How to make one from a screenshot…
+        </button>
       </div>
       <input
         ref={file}

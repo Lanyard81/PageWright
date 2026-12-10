@@ -29,7 +29,7 @@ test('samples: every button names its sample, and each kit has one', async ({ pa
 
 test('File menu: one AI instructions item and one sample item', async ({ page }) => {
   await page.getByRole('button', { name: 'File' }).click();
-  await expect(page.getByRole('menuitem', { name: /Copy AI instructions/ })).toHaveCount(1);
+  await expect(page.getByRole('menuitem', { name: /Screenshot to page/ })).toHaveCount(1);
   await expect(page.getByRole('menuitem', { name: /Sample:/ })).toHaveCount(0);
   expect(await page.getByRole('menuitem').count()).toBeLessThanOrEqual(11);
 });
@@ -64,4 +64,17 @@ test('reopening a mockup with content says so', async ({ page }) => {
   await page.waitForTimeout(900);
   await page.reload();
   await expect(page.locator('.toast')).toContainText('Opened your last mockup');
+});
+
+test('the screenshot guide walks through copy, chat and import, and opens Import', async ({
+  page,
+}) => {
+  await page.keyboard.press('Control+k');
+  await page.getByLabel('Search commands').fill('screenshot');
+  await page.keyboard.press('Enter');
+  const guide = page.getByRole('dialog', { name: 'Turn a screenshot into a page' });
+  await expect(guide.getByRole('listitem')).toHaveCount(4);
+  await expect(guide.getByRole('button', { name: /^Copy for / })).toHaveCount(3);
+  await guide.getByRole('button', { name: 'Import the answer…' }).click();
+  await expect(page.getByRole('dialog', { name: 'Import a page description' })).toBeVisible();
 });

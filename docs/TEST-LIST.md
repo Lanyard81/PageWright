@@ -94,3 +94,5 @@ Open the Pages site or `dist-single/pagewright.html` (try the single file with W
 **Small windows (N5)** 71. Browser zoom 200% on a laptop: the empty page is readable and the bar has Add page and the panel buttons. At phone width the page does not scroll sideways. Add six cards to a phone page: the newest is always in view. Run the tour: tips stay clear of the page name.
 
 **Words and search (N6)** 72. Search the library for "heading" (Heading first), "login" (Sign in template appears beneath). File → Try a sample…: five samples, one per kit at least. Page Properties: "Duplicate as". Paste bad JSON into Import: the reason shows in the dialog. Select an empty page and click a template: it fills that page.
+
+**Screenshot guide** 73. File → Screenshot to page…: four steps; copy for NSW; "Import the answer…" opens the import dialog. Ctrl+K "screenshot" finds it.

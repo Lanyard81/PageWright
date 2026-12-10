@@ -466,3 +466,7 @@ Not-verified October findings:
 ### Template names without a category prefix
 
 NSW and SharePoint template names no longer start with "Homepage:", "Content:" and so on (the group headings already say it): "Featured list", "Article", "Work dashboard". A page made from a template gets a unique name ("Featured list 2") when one with that name exists.
+
+### Screenshot to page guide (done)
+
+Turning a screenshot into a page stays a manual step with an AI assistant (no API key, no runtime network request, so rule 6 holds). The app now guides it: File → "Screenshot to page…" (also in the palette and linked from Import) opens a four-step dialog: copy the instructions for a kit, paste them into an AI chat with the screenshot, copy the answer, then "Import the answer…". It replaces the old three "Copy AI instructions" items.

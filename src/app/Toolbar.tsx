@@ -393,8 +393,8 @@ export function Toolbar() {
               onSelect: () => s.getState().setDialog('importSpec'),
             },
             {
-              label: 'Copy AI instructions…',
-              hint: 'to describe a screenshot as a page',
+              label: 'Screenshot to page…',
+              hint: 'step by step',
               onSelect: () => s.getState().setDialog('aiInstructions'),
             },
             {

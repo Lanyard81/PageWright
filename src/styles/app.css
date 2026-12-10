@@ -2910,3 +2910,11 @@ summary.prop-section__title,
   color: var(--ed-text-muted);
   font-size: 12px;
 }
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ed-space-4);
+  margin: 0 0 var(--ed-space-4);
+  padding-left: var(--ed-space-5);
+}

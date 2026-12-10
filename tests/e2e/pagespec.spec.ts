@@ -177,10 +177,10 @@ test('a frame goes out as a page spec and comes back as the same page', async ({
 test('File menu copies the instructions for each kit', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.getByRole('button', { name: 'File' }).click();
-  await page.getByRole('menuitem', { name: /Copy AI instructions/ }).click();
+  await page.getByRole('menuitem', { name: /Screenshot to page/ }).click();
   await page
-    .getByRole('dialog', { name: 'Copy AI instructions' })
-    .getByRole('button', { name: /SharePoint/ })
+    .getByRole('dialog', { name: 'Turn a screenshot into a page' })
+    .getByRole('button', { name: /Copy for SharePoint/ })
     .click();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain('Recreate the attached screenshot as a page spec');

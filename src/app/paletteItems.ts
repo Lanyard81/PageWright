@@ -1,4 +1,3 @@
-import { copyPageSpecInstructions } from '../export/pageSpec';
 import { KITS, getKit } from '../kits';
 import { fitView } from '../lib/geometry';
 import { commentsOf } from '../lib/comments';
@@ -145,14 +144,13 @@ export function buildPaletteItems(): PaletteItem[] {
     undefined,
     'json paste page spec ai',
   );
-  for (const k of KITS)
-    act(
-      `spec-${k.id}`,
-      `Copy AI instructions (${k.shortLabel})`,
-      () => void copyPageSpecInstructions(k.id),
-      undefined,
-      'claude ai screenshot page spec',
-    );
+  act(
+    'screenshot',
+    'Turn a screenshot into a page…',
+    () => useStore.getState().setDialog('aiInstructions'),
+    undefined,
+    'ai claude image picture page spec copy instructions',
+  );
   act(
     'comment',
     'Add a comment',
