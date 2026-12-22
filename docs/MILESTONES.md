@@ -470,3 +470,7 @@ NSW and SharePoint template names no longer start with "Homepage:", "Content:" a
 ### Screenshot to page guide (done)
 
 Turning a screenshot into a page stays a manual step with an AI assistant (no API key, no runtime network request, so rule 6 holds). The app now guides it: File → "Screenshot to page…" (also in the palette and linked from Import) opens a four-step dialog: copy the instructions for a kit, paste them into an AI chat with the screenshot, copy the answer, then "Import the answer…". It replaces the old three "Copy AI instructions" items.
+
+### One-click releases
+
+`.github/workflows/release.yml` adds a manual "Release" workflow: Actions → Release → Run workflow, enter a version (for example 1.2.0). It builds `dist-single/pagewright.html`, creates the tag `v<version>` on the chosen commit and publishes the release with the file attached. The tag-triggered release job in `ci.yml` stays as an alternative.
